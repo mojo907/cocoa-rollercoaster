@@ -163,7 +163,7 @@ h2{font-weight:400}
 /* s8 */
 .pl8{font-size:176px;font-weight:500;white-space:nowrap;text-shadow:0 8px 50px rgba(0,0,0,.9)}
 #vs8{left:150px;top:300px;font-size:92px}
-#tx8{left:138px;top:572px;width:900px;font-size:38px;line-height:1.28;text-shadow:0 2px 20px #000}
+#tx8{left:138px;top:572px;width:700px;font-size:38px;line-height:1.28;text-shadow:0 2px 20px #000}
 .chip{top:770px;width:480px;padding:24px 30px;border-radius:20px;background:rgba(18,10,6,.82);border:1.5px solid rgba(217,174,85,.5);backdrop-filter:blur(8px)}
 .chip b{display:block;font:600 56px Fraunces;line-height:1;margin-bottom:8px}
 .chip span{font-size:28px;line-height:1.2;display:block}
@@ -342,8 +342,8 @@ h2{font-weight:400}
 
 <!-- 8 GAME SETUP -->
 <section class="slide" id="s8" data-part="4">
-  <div class="bg" style="background-image:url(assets/img/hands.jpg)"></div>
-  <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.88) 0%,rgba(18,10,6,.6) 50%,rgba(18,10,6,.05) 80%)"></div>
+  <div class="bg" style="background-image:url(assets/img/hands.jpg);filter:contrast(.8) saturate(.7) brightness(.85)"></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.94) 0%,rgba(18,10,6,.8) 45%,rgba(18,10,6,.38) 100%)"></div>
   <div class="abs kick" style="left:134px;top:84px">Game theory · the players</div>
   <div class="abs serif pl8" id="p8a" style="left:126px;top:130px">Ivory Coast</div>
   <div class="abs serif it gold" id="vs8">vs</div>
@@ -560,16 +560,14 @@ function Chart(el){
    <circle class="dot d0" r="8" cx="${X(92)}" cy="${Y(2917)}" opacity="0"/><circle class="dot d1" r="10" cx="${pts[iAt(717)][0]}" cy="${pts[iAt(717)][1]}" opacity="0"/><circle class="dot d3" r="8" cx="${pts[iAt(1153)][0]}" cy="${pts[iAt(1153)][1]}" opacity="0"/>
    <g class="cart"><circle r="26" fill="#d9ae55" opacity=".35" style="filter:blur(8px)"/><circle r="11" fill="#fff6d8" stroke="#d9ae55" stroke-width="3"/></g>
   </g>`;
-  const g=c=>svg.querySelector(c),ln=g('.ln'),gl=g('.glow'),cam=g('.cam'),cart=g('.cart'),clip=g('#ac rect'),cval=$('#cval',el),cdate=$('#cdate',el);
+  const g=c=>svg.querySelector(c),ln=g('.ln'),gl=g('.glow'),cart=g('.cart'),clip=g('#ac rect'),cval=$('#cval',el),cdate=$('#cdate',el);
   [ln,gl].forEach(p=>p.style.strokeDasharray=L);
-  const st={len:0,z:2.3,fix:''};
+  const st={len:0,fix:''};
   function render(){
     let i=1;while(i<cum.length-1&&cum[i]<st.len)i++;
     const f=(st.len-cum[i-1])/((cum[i]-cum[i-1])||1),x=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,y=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f;
     const price=PRICE[i-1][1]+(PRICE[i][1]-PRICE[i-1][1])*f,day=PRICE[i-1][0]+(PRICE[i][0]-PRICE[i-1][0])*f;
     ln.style.strokeDashoffset=gl.style.strokeDashoffset=L-st.len;cart.setAttribute('transform',`translate(${x},${y})`);clip.setAttribute('width',x);
-    const z=st.z,tx=Math.min(0,Math.max(1920-1920*z,960-x*z)),ty=Math.min(0,Math.max(1080-1080*z,560-y*z));
-    cam.setAttribute('transform',`translate(${tx},${ty}) scale(${z})`);
     const dt=new Date(Date.UTC(2023,0,1+day));cdate.textContent=MON[dt.getUTCMonth()]+' '+dt.getUTCFullYear();
     cval.textContent=st.fix||('$'+fmt(Math.round(price/100)*100));
   }
@@ -629,18 +627,14 @@ s3:{enter(el){
   t.from($('#cnt',el),{autoAlpha:0,y:-30,duration:.8,ease:'power3.out'},0)
    .to(c.st,{len:c.stop.peak,duration:6,ease:'power1.inOut',onUpdate:c.render},.4)
    .to([c.g('.l0'),c.g('.d0')],{opacity:1,duration:.5},1.3)
-   .to(c.st,{z:1,duration:1.9,ease:'power2.inOut'},4.5)
    .add(()=>{c.st.fix='$12,900';c.render()})
    .fromTo($('#cval',el),{scale:1},{scale:1.14,duration:.5,ease:'back.out(4)'})
-   .fromTo($('#stage'),{y:0},{y:9,duration:.045,repeat:7,yoyo:true,clearProps:'y'},'<')
    .to([c.g('.l1'),c.g('.d1')],{opacity:1,duration:.6},'<');
   return t},
  steps:[
   el=>{const c=el._c,t=gsap.timeline();c.st.fix='';
    t.to($('#cval',el),{scale:1,duration:.4},0)
-    .to(c.st,{z:1.7,duration:.9,ease:'power2.inOut',onUpdate:c.render},0)
     .to(c.st,{len:c.stop.low,duration:4.2,ease:'power1.inOut',onUpdate:c.render},.3)
-    .to(c.st,{z:1,duration:1.5,ease:'power2.inOut'},3)
     .to(c.g('.l2'),{opacity:1,duration:.6},2.9)
     .add(()=>{c.st.fix='< $3,000';c.render()})
     .to([c.g('.l3'),c.g('.d3')],{opacity:1,duration:.6});
