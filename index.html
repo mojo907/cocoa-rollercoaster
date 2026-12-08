@@ -159,12 +159,16 @@ h2{font-weight:400}
 .card{width:560px;top:610px;padding:34px 38px 38px;border-radius:24px;background:rgba(18,10,6,.8);border:1.5px solid rgba(217,174,85,.45);box-shadow:0 30px 70px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
 .card h3{font:500 66px Fraunces;letter-spacing:-.02em;margin:10px 0 16px;line-height:1}
 .card p{font-size:31px;line-height:1.25}
+.card.fc{top:290px;width:548px;min-height:362px}
+.card.fc .kick{white-space:normal;font-size:24px;letter-spacing:.14em;line-height:1.3}
+.card.fc h3{font-size:54px;line-height:1.02}
+.ln12{left:134px;width:1660px;font:500 44px/1.15 Fraunces;letter-spacing:-.01em}
 
 /* s8 */
 .pl8{font-size:176px;font-weight:500;white-space:nowrap;text-shadow:0 8px 50px rgba(0,0,0,.9)}
 #vs8{left:150px;top:300px;font-size:92px}
 #tx8{left:138px;top:572px;width:900px;font-size:38px;line-height:1.28;text-shadow:0 2px 20px #000}
-.chip{top:770px;width:480px;padding:24px 30px;border-radius:20px;background:rgba(18,10,6,.82);border:1.5px solid rgba(217,174,85,.5);backdrop-filter:blur(8px)}
+.chip{top:745px;width:480px;padding:24px 30px;border-radius:20px;background:rgba(18,10,6,.82);border:1.5px solid rgba(217,174,85,.5);backdrop-filter:blur(8px)}
 .chip b{display:block;font:600 56px Fraunces;line-height:1;margin-bottom:8px}
 .chip span{font-size:28px;line-height:1.2;display:block}
 
@@ -187,12 +191,10 @@ h2{font-weight:400}
 #leg9{left:560px;top:846px;font-size:24px;letter-spacing:.06em;color:rgba(244,233,214,.85)}
 
 /* s10 */
-.pay{font:500 92px Fraunces;font-feature-settings:"lnum";border-radius:20px;display:grid;place-items:center;white-space:nowrap}
-#p66{left:100px;top:690px;width:230px;height:150px;background:#1c0f09;border:2px solid rgba(244,233,214,.35);color:rgba(244,233,214,.75)}
-#p88{left:1560px;top:190px;width:250px;height:170px;background:#1c0f09;border:2px solid rgba(217,174,85,.4);color:rgba(244,233,214,.45)}
-.nd{width:320px}
-.nd small{font:600 24px 'DM Sans';letter-spacing:.2em;color:var(--gold)}
-.nd b{display:block;font:500 42px Fraunces;line-height:1.05;margin:4px 0 8px}
+.nd{top:440px;width:380px}
+.nd small{font:600 24px 'DM Sans';letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.nd b{display:block;font:500 48px Fraunces;line-height:1.05;margin:6px 0 10px;font-feature-settings:"lnum"}
+#held10{left:134px;top:850px;width:1400px;font-size:50px;font-weight:500;line-height:1.1}
 .nd span{font-size:27px;line-height:1.2;color:rgba(244,233,214,.88);display:block}
 #th10 path{fill:none;stroke-linecap:round}
 #th10 .dash{stroke:rgba(244,233,214,.25);stroke-width:2.5;stroke-dasharray:4 12}
@@ -204,15 +206,16 @@ h2{font-weight:400}
 #gdp .f{display:inline-block}
 .bl{left:134px;width:1000px;text-shadow:0 2px 24px #000,0 0 60px #000}
 .bl .kick{margin-bottom:10px}
-.bl p{font:500 60px Fraunces;line-height:1.08;letter-spacing:-.015em}
+.bl p{font:500 54px Fraunces;line-height:1.08;letter-spacing:-.015em}
+.bl small{display:block;font-size:28px;line-height:1.3;margin-top:12px;color:rgba(244,233,214,.92);max-width:960px}
 
 /* s12 */
 .pn{top:250px;width:548px;height:740px;border-radius:26px;overflow:hidden;border:1.5px solid rgba(217,174,85,.45);box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .pn .pbg{position:absolute;inset:0;background-size:cover}
 .pn .pov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,6,.25) 0%,rgba(18,10,6,.55) 45%,rgba(18,10,6,.96) 78%)}
 .pn .pnum{position:absolute;left:34px;top:6px;font-size:270px;font-weight:300;-webkit-text-stroke:2.5px var(--goldhi);color:transparent;line-height:1}
-.pn h3{position:absolute;left:38px;right:30px;top:440px;font:500 62px Fraunces;line-height:1;letter-spacing:-.02em}
-.pn p{position:absolute;left:38px;right:34px;top:590px;font-size:31px;line-height:1.25}
+.pn h3{position:absolute;left:38px;right:30px;top:400px;font:500 62px Fraunces;line-height:1;letter-spacing:-.02em}
+.pn p{position:absolute;left:38px;right:34px;top:600px;font-size:31px;line-height:1.25}
 
 /* s13 */
 #gl13{left:1010px;top:140px;width:830px;height:790px;border-radius:28px;background:rgba(18,10,6,.78);border:1.5px solid rgba(217,174,85,.4);backdrop-filter:blur(8px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -344,8 +347,8 @@ h2{font-weight:400}
   <div class="abs serif pl8" id="p8a" style="left:126px;top:130px">Ivory Coast</div>
   <div class="abs serif it gold" id="vs8">vs</div>
   <div class="abs serif pl8" id="p8b" style="left:300px;top:345px">Ghana</div>
-  <div class="abs" id="tx8">About 60% of world supply. They set the <b style="color:var(--gold);font-weight:600">farmgate price</b>, and they coordinate like a cartel.</div>
-  <div class="abs chip h" style="left:134px"><b class="gold">Keep</b><span>Hold the farmer price. World prices stay high.</span></div>
+  <div class="abs" id="tx8">Together, about 60% of world supply. <b style="color:var(--gold);font-weight:600">Cooperation is fragile</b> when each side gains by breaking ranks.</div>
+  <div class="abs chip h" style="left:134px"><b class="gold">Keep</b><span>Keep the farmer price and export volume stable. World prices stay high.</span></div>
   <div class="abs chip h" style="left:630px"><b class="hot">Cut</b><span>Lower the price. Sell more. Grab market share.</span></div>
 </section>
 
@@ -370,22 +373,21 @@ h2{font-weight:400}
   <div class="abs cm h"><b>10 vs 4</b>One cuts, one keeps. The cutter sells more and gains. The other loses.</div>
   <div class="abs cm h"><b>6, 6</b>Both cut. Both end up with less.</div>
   <div class="abs cm h"><b>10 &gt; 8<br>6 &gt; 4</b>Whatever the other does, cutting pays more. Cut is a dominant strategy.</div>
-  <div class="abs h" id="nash"><span class="gold">Nash equilibrium (6, 6).</span> Worse for both than (8, 8): a prisoner's dilemma. <span class="hot it">Smuggling = cheating.</span></div>
+  <div class="abs h" id="nash"><span class="gold">Nash equilibrium (6, 6).</span> Worse for both than (8, 8): a prisoner's dilemma. <span class="hot it">Rational alone. Bad together.</span></div>
 </section>
 
-<!-- 10 ESCAPE -->
+<!-- 10 REAL LIFE -->
 <section class="slide" id="s10" data-part="4" data-trans="wipe">
   <div class="shade" style="background:radial-gradient(1300px 800px at 70% 30%,#33190d 0%,#120a06 72%)"></div>
-  <img class="abs par" src="assets/img/pod-half.webp" alt="" style="right:-70px;bottom:-110px;width:540px;opacity:.9">
-  <div class="abs kick" style="left:134px;top:84px">Game theory · the way out</div>
-  <h2 class="abs serif" style="left:126px;top:128px;font-size:104px;white-space:nowrap">Escaping <span class="it gold">the dilemma</span></h2>
-  <svg class="abs" id="th10" viewBox="0 0 1920 1080" style="inset:0;width:1920px;height:1080px"><defs><linearGradient id="gth10" gradientUnits="userSpaceOnUse" x1="300" x2="1600"><stop offset="0" stop-color="#a67a2a"/><stop offset=".5" stop-color="#fff0be"/><stop offset="1" stop-color="#d9ae55"/></linearGradient></defs></svg>
-  <div class="abs pay" id="p66">6, 6</div>
-  <div class="abs pay" id="p88">8, 8</div>
-  <div class="abs nd h" style="left:410px;top:750px"><small>01</small><b>Enforceable agreements</b><span>A deal that both sides must keep.</span></div>
-  <div class="abs nd h" style="left:740px;top:630px"><small>02</small><b>Lower the gain from cheating</b><span>Make smuggling pay less.</span></div>
-  <div class="abs nd h" style="left:1070px;top:510px"><small>03</small><b>Repeated interaction</b><span>Tit-for-tat: cut today, get punished tomorrow.</span></div>
-  <div class="abs nd h" style="left:1300px;top:420px;width:290px"><small>04</small><b>Commitment</b><span>Tie your own hands in public.</span></div>
+  <img class="abs par" src="assets/img/pod-half.webp" alt="" style="right:-60px;bottom:-130px;width:380px;opacity:.9">
+  <div class="abs kick" style="left:134px;top:84px">Game theory · the evidence</div>
+  <h2 class="abs serif" style="left:126px;top:128px;font-size:104px;white-space:nowrap">Does this happen <span class="it gold">in real life?</span></h2>
+  <svg class="abs" id="th10" viewBox="0 0 1920 1080" style="inset:0;width:1920px;height:1080px"><defs><linearGradient id="gth10" gradientUnits="userSpaceOnUse" x1="100" x2="1820"><stop offset="0" stop-color="#a67a2a"/><stop offset=".5" stop-color="#fff0be"/><stop offset="1" stop-color="#d9ae55"/></linearGradient></defs></svg>
+  <div class="abs nd h" style="left:134px"><small>February 2026</small><b class="hot">−28.6%</b><span>Ghana cuts its farmer price.</span></div>
+  <div class="abs nd h" style="left:566px"><small>1 March 2026</small><b>Ivory Coast follows</b><span>Buyers refused to pay official prices above world prices.</span></div>
+  <div class="abs nd h" style="left:998px"><small>The gap</small><b>Smuggling = cheating</b><span>Beans cross the border to the higher price. About 160,000 tonnes left Ghana illegally the season before.</span></div>
+  <div class="abs nd h" style="left:1430px"><small>By December</small><b>2,100 vs 1,200</b><span>CFA francs per kilo, Ghana against Ivory Coast. Yet only 20,000 to 30,000 tonnes crossed.</span></div>
+  <div class="abs serif h" id="held10">What held it down: <span class="gold it">a cash shortage among Ghanaian buyers and tougher border enforcement.</span></div>
 </section>
 
 <!-- 11 MACRO -->
@@ -394,18 +396,29 @@ h2{font-weight:400}
   <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.93) 0%,rgba(18,10,6,.78) 50%,rgba(18,10,6,.12) 88%),linear-gradient(180deg,rgba(18,10,6,.7),transparent 40%)"></div>
   <div class="abs kick" style="left:134px;top:84px">The big picture · macro</div>
   <div class="abs serif" id="gdp"><span class="f">GDP</span> <span class="f">=</span> <span class="f">C</span> <span class="f">+</span> <span class="f">I</span> <span class="f">+</span> <span class="f">G</span> <span class="f">+</span> <span class="f" id="nx">NX</span></div>
-  <div class="abs bl h" style="top:470px"><div class="kick">Ivory Coast and Ghana</div><p>Cocoa is a major export. The crash hurt exports, <span class="gold it">and GDP.</span></p></div>
-  <div class="abs bl h" style="top:760px"><div class="kick">Meanwhile, in Europe</div><p>Chocolate added to <span class="hot it">food inflation.</span></p></div>
+  <div class="abs bl h" style="top:412px"><div class="kick">Exports fall · NX = exports − imports</div><p>Cocoa is a major export. Lower world prices cut <span class="gold it">export revenue.</span></p><small>Ivory Coast cut its guaranteed farmer price from 2,800 to 1,200 CFA francs per kg in March 2026. Ghana raised its producer price by 2.4% for the September 2026 season.</small></div>
+  <div class="abs bl h" style="top:738px"><div class="kick">Ivory Coast · the government steps in</div><p>It bought 100,000 tonnes of unsold cocoa for <span class="hot it">280 billion CFA francs.</span></p><small>This supported farmers' incomes and consumption (C). Fiscal support that helps protect GDP.</small></div>
 </section>
 
-<!-- 12 TAKEAWAYS -->
+<!-- 12 FUTURE OF CHOCOLATE + LESSONS -->
 <section class="slide" id="s12" data-part="5" data-trans="iris">
   <div class="shade" style="background:radial-gradient(1300px 800px at 50% 30%,#33190d 0%,#120a06 72%)"></div>
-  <div class="abs kick" style="left:134px;top:68px">Business takeaways</div>
-  <h2 class="abs serif" style="left:126px;top:108px;font-size:104px;white-space:nowrap">Three lessons <span class="it gold">for business</span></h2>
-  <div class="abs pn" style="left:110px"><div class="pbg" style="background-image:url(assets/img/farm.jpg);background-position:30% center"></div><div class="pov"></div><div class="pnum serif it">1</div><h3>Diversify suppliers</h3><p>Buy from several countries.</p></div>
-  <div class="abs pn h" style="left:686px"><div class="pbg" style="background-image:url(assets/img/port.jpg);background-position:85% center"></div><div class="pov"></div><div class="pnum serif it">2</div><h3>Hedge with futures</h3><p>Lock in a price. Protect against swings.</p></div>
-  <div class="abs pn h" style="left:1262px"><div class="pbg" style="background-image:url(assets/img/bar.jpg);background-position:82% center"></div><div class="pov"></div><div class="pnum serif it">3</div><h3>Know your elasticity</h3><p>Can you raise the price, or must you shrink the bar?</p></div>
+  <div class="scene" id="fut12">
+    <div class="abs kick" style="left:134px;top:68px">The future of chocolate</div>
+    <h2 class="abs serif" style="left:126px;top:108px;font-size:104px;white-space:nowrap">Chocolate <span class="it gold">with less cocoa?</span></h2>
+    <div class="abs card fc" style="left:110px"><div class="kick">Mondelēz + Celleste Bio</div><h3>Lab-grown cocoa butter</h3><p>Mondelēz owns Milka, Cadbury and Toblerone.</p></div>
+    <div class="abs card fc" style="left:686px"><div class="kick">Puratos + California Cultured</div><h3>Cell-cultured cocoa powder</h3><p>Cocoa grown from cells.</p></div>
+    <div class="abs card fc" style="left:1262px"><div class="kick">New recipes</div><h3>Less cocoa in the bar</h3><p>Consumers complain that some products no longer taste the same.</p></div>
+    <div class="abs ln12 h" style="top:690px"><span class="hot">Long term:</span> less demand for cocoa beans could threaten exports (NX), farmers' incomes and GDP.</div>
+    <div class="abs ln12 h" style="top:830px"><span class="gold">June 2026:</span> Ghana and Ivory Coast agreed to harmonise farmer prices and coordinate their cocoa marketing.</div>
+  </div>
+  <div class="scene h" id="les12">
+    <div class="abs kick" style="left:134px;top:68px">Conclusion</div>
+    <h2 class="abs serif" style="left:126px;top:108px;font-size:104px;white-space:nowrap">Three lessons <span class="it gold">from the crisis</span></h2>
+    <div class="abs pn" style="left:110px"><div class="pbg" style="background-image:url(assets/img/farm.jpg);background-position:30% center"></div><div class="pov"></div><div class="pnum serif it">1</div><h3>One export is a risk</h3><p>The crisis shows the danger of depending heavily on one export.</p></div>
+    <div class="abs pn" style="left:686px"><div class="pbg" style="background-image:url(assets/img/port.jpg);background-position:85% center"></div><div class="pov"></div><div class="pnum serif it">2</div><h3>Diversify suppliers</h3><p>Companies: buy from several countries and protect against price swings.</p></div>
+    <div class="abs pn" style="left:1262px"><div class="pbg" style="background-image:url(assets/img/bar.jpg);background-position:82% center"></div><div class="pov"></div><div class="pnum serif it">3</div><h3>Cooperate and process locally</h3><p>Cocoa countries need to adapt.</p></div>
+  </div>
 </section>
 
 <!-- 13 CLASS EXERCISE + SOURCES -->
@@ -430,6 +443,8 @@ h2{font-weight:400}
       <li><b>GB News, FoodNavigator, BBC, Reuters</b> · Milka shrinkflation court ruling, May 2026.</li>
       <li><b>UNCTAD</b> · Chocolate price hikes: a bittersweet reason to care about climate change.</li>
       <li><b>AgEcon Search</b> · Record 284986 (cocoa supply and demand elasticities).</li>
+      <li><b>Game theory in real life</b> · Barchart, Trading Economics, MyJoyOnline, Nasdaq, Ecofin Agency.</li>
+      <li><b>Macro and the future of chocolate</b> · Ghana News Agency, APA News, Ivorian Press Agency, Ghana Presidency, Celleste Bio / Mondelēz, Puratos, Ingredients Network.</li>
       <li><b>Payoff matrix</b> · Illustrative numbers. Made up to show the logic, not real findings.</li>
       <li><b>Map</b> · Natural Earth, public domain.</li>
     </ul>
@@ -449,9 +464,9 @@ h2{font-weight:400}
 <script src="assets/vendor/gsap.min.js"></script>
 <script>
 /* ================= CONFIG: edit names here ================= */
-const TEAM=['Joé','Maëa','Kira','Naud',''];   // 5th presenter: type the name between the last quotes
+const TEAM=['Joé','Maëa','Kira','Naud','Chelsea'];
 const PARTS=['The story','Supply and demand','Elasticity','Game theory','Macro and conclusion'];
-const TITLES=['Title','The hook: Milka','Price chart and map','The boom','Crash and rebound','Short run vs long run','Company response','The players','Payoff matrix','Escaping the dilemma','GDP and NX','Business takeaways','Class exercise'];
+const TITLES=['Title','The hook: Milka','Price chart and map','The boom','Crash and rebound','Short run vs long run','Company response','The players','Payoff matrix','Real life: cuts and smuggling','GDP and government support','Future of chocolate and lessons','Class exercise'];
 const NOTES={
 s1:"Welcome. Our topic is the price of cocoa. In three years it went up more than four times, crashed, and came back. We call it the cocoa rollercoaster. We explain it with four tools from class: supply and demand, elasticity, game theory and GDP.",
 s2:"Start with something you can hold. Early 2025: the Milka bar goes from 100g to 90g. [CLICK] The price goes from €1.49 to €1.99. [CLICK] May 2026: a German court rules that this misled customers. [CLICK] So our question today: why is chocolate smaller and more expensive?",
@@ -460,11 +475,11 @@ s4:"The boom in one diagram. Supply and demand meet at the glowing point. [CLICK
 s5:"Same diagram, four shocks. [CLICK] Bad harvest: supply moves left. Price up, quantity down. That is the boom. [CLICK] People buy less: demand moves left. Price down, quantity down. [CLICK] Good harvest: supply moves right. Price down, quantity up. Together these two made the crash. [CLICK] El Niño fears: expected supply moves left. Price goes up again. That is the rebound. Over to Kira.",
 s6:"Why did the price move so much? Elasticity. In the short run nobody can adjust. New cocoa trees take 3 to 5 years. Cocoa is a core ingredient. Consumers keep buying: it is an affordable indulgence. The curve is steep. A big price rise, and quantity barely moves. [CLICK] In the long run everyone adjusts. Farmers plant new trees. Manufacturers reformulate, raise prices and shrink bars. Consumers switch brands and buy less. The curve gets flatter. The same price rise now loses a lot more quantity.",
 s7:"What does a chocolate maker do? Profit equals price minus variable cost, times quantity, minus fixed costs. [CLICK] Cocoa sits in the variable cost. When cocoa costs more, the margin shrinks. [CLICK] Option A: raise the price. That works while demand is inelastic. It gets risky when customers become price sensitive. [CLICK] Option B: shrinkflation. Keep the wrapper, give less chocolate. The cost per bar goes down. This is the Milka story. Over to Naud.",
-s8:"Now the producers. Two players: Ivory Coast and Ghana. About 60% of world supply. They set the farmgate price, the price paid to farmers, and they coordinate like a cartel. [CLICK] Each has two strategies. Keep: hold the farmer price and export volume, so world prices stay high. Cut: lower the price, sell more, grab market share.",
-s9:"The payoff matrix. The numbers are illustrative. We made them up to show the logic. [CLICK] Both keep: 8 and 8. The best joint outcome. [CLICK] One cuts while the other keeps: the cutter gets 10, the other gets 4. [CLICK] Both cut: 6 and 6. [CLICK] Whatever the other does, cutting pays more. 10 beats 8, and 6 beats 4. Cut is a dominant strategy. So both cut. That is the Nash equilibrium. It is worse for both than 8, 8. A prisoner's dilemma. In real life, cheating looks like smuggling.",
-s10:"How do they escape? Four ways. [CLICK] Enforceable agreements. [CLICK] Lower the gain from cheating. [CLICK] Repeated interaction. They play every season, so tit-for-tat can punish a cut. [CLICK] Commitment. Then 8, 8 becomes reachable. Over to the last part.",
-s11:"Zoom out to the whole economy. GDP equals C plus I plus G plus NX. [CLICK] Cocoa is a big export for Ivory Coast and Ghana. When the price crashed, export income fell. NX fell, and GDP with it. [CLICK] On the buyer side, in Europe, expensive chocolate added to food inflation.",
-s12:"Three lessons for business. One: diversify suppliers. Buy from several countries. [CLICK] Two: hedge with futures. Lock in a price and protect against price swings. [CLICK] Three: know your elasticity. It tells you whether you can raise the price or must change the product.",
+s8:"Cooperation is fragile when each side gains by breaking ranks. Two players: Ivory Coast and Ghana. Together they provide about 60% of world supply. [CLICK] Each has two strategies. Keep: keep the farmer price and export volume stable. That keeps world prices high. Cut: lower the price and sell more to grab market share.",
+s9:"The payoff matrix. The numbers are illustrative. We made them up to show the logic. [CLICK] Both keep: 8 and 8. They share high prices. The best joint outcome. [CLICK] One cuts while the other keeps: the cutter sells more and gets 10. The other gets 4. [CLICK] Both cut: 6 and 6. [CLICK] Whatever the other does, cutting pays more. 10 beats 8, and 6 beats 4. Cut is a dominant strategy. So both cut and end up at 6, 6. That is the Nash equilibrium. It is worse for both than 8, 8. This is the prisoner's dilemma. Individually rational choices lead to a collectively bad outcome.",
+s10:"Does this happen in real life? [CLICK] In February 2026, Ghana cut its farmer price by 28.6%. [CLICK] Ivory Coast followed on 1 March. Both cuts were forced by the market. Buyers refused to pay official prices above world prices. So it was not a surprise betrayal. Both governments say they coordinate. But it shows the pressure. [CLICK] Between the two cuts, a gap opened. That brings the cheating problem. When one country pays more, beans are smuggled across the border to get that price. About 160,000 tonnes of Ghanaian cocoa left illegally the season before. Analysts say the risk rises when the gap passes 400 dollars a tonne. [CLICK] By December, Ghana offered 2,100 CFA francs per kilo against 1,200 in Ivory Coast. Yet only 20,000 to 30,000 tonnes crossed. A cash shortage among Ghanaian buyers and tougher border enforcement held it down. Over to Chelsea.",
+s11:"Zoom out to the whole economy. The GDP formula: Y equals C plus I plus G plus NX. [CLICK] Cocoa is a major export for Ghana and Ivory Coast. NX is exports minus imports. Falling world prices reduce export revenue. That puts downward pressure on GDP, farmers' incomes and growth. Ivory Coast reduced its guaranteed farmer price from 2,800 to 1,200 CFA francs per kg in March 2026. Ghana increased its producer price by 2.4% for the September 2026 season. [CLICK] Government intervention in Ivory Coast. Exporters stopped buying enough cocoa. Farmers were left with unsold beans. The government bought 100,000 tonnes of unsold cocoa with 280 billion CFA francs. That supported farmers' incomes and rural consumption, C. In macroeconomics this acts as fiscal support. It helps protect GDP.",
+s12:"The future of chocolate. High cocoa prices pushed manufacturers to explore alternatives. Mondelēz owns Milka, Cadbury and Toblerone. It partnered with Celleste Bio to develop laboratory-grown cocoa butter. Puratos partnered with California Cultured to develop cell-cultured cocoa powder. Manufacturers also reformulate chocolate and reduce cocoa content to control costs. Some consumers complain that products no longer taste the same. [CLICK] Long term, more lab-grown cocoa could reduce dependence on cocoa beans. Demand for cocoa exports from Ghana and Ivory Coast could fall. That could threaten export revenue, NX, farmers' incomes and GDP. [CLICK] Cooperation. In June 2026, Ghana and Ivory Coast agreed to harmonise farmer prices and coordinate their cocoa marketing. The aim: more bargaining power and protected farmer incomes. [CLICK] Conclusion. One: the crisis shows the risks of depending heavily on one export. Two: companies should diversify suppliers and protect against price fluctuations. Three: cocoa-producing countries need to adapt through cooperation and local processing.",
 s13:"Your turn. El Niño damages the 2027 harvest. Which curve moves? What happens to price and quantity? Take two or three answers. [CLICK] Supply shifts left. Price up, quantity down. The same story as the boom. [CLICK] Sources. Thank you. Questions?"
 };
 const PRICE=[[2,2572],[5,2605],[10,2633],[16,2641],[19,2569],[24,2592],[29,2611],[32,2583],[37,2581],[40,2564],[45,2692],[51,2732],[54,2707],[59,2800],[64,2761],[67,2702],[72,2628],[75,2738],[80,2874],[85,2902],[88,2917],[93,2914],[99,2922],[102,3002],[107,3054],[110,3171],[115,3176],[120,3171],[123,3052],[128,3229],[131,3226],[136,3000],[141,3023],[144,3017],[150,3007],[155,3056],[158,3149],[163,3186],[166,3188],[172,3138],[177,3212],[180,3318],[186,3277],[191,3296],[194,3307],[199,3433],[204,3417],[207,3529],[212,3543],[215,3510],[220,3319],[225,3321],[228,3413],[233,3329],[236,3430],[241,3606],[247,3560],[250,3609],[255,3849],[260,3621],[263,3595],[268,3500],[271,3418],[276,3431],[281,3435],[284,3490],[289,3635],[292,3694],[297,3735],[302,3826],[305,3865],[310,3883],[313,3991],[318,3939],[323,4034],[327,4219],[332,4438],[337,4271],[340,4340],[345,4375],[348,4244],[353,4309],[359,4283],[362,4196],[368,4260],[373,4162],[376,4323],[382,4458],[387,4634],[390,4672],[395,4822],[400,5189],[403,5805],[408,6001],[411,5706],[417,6169],[422,6755],[425,6826],[430,7170],[435,7329],[438,7405],[443,8027],[446,8939],[451,9843],[457,9949],[460,9795],[465,10411],[470,11001],[473,11311],[478,10584],[481,10729],[486,9183],[491,8571],[494,9678],[499,8751],[502,7348],[507,7536],[513,8780],[516,9331],[521,9408],[526,9687],[529,10810],[534,9938],[540,7978],[543,7397],[548,7773],[554,7693],[557,8441],[562,8320],[565,7689],[570,8227],[575,7716],[578,7562],[583,8223],[586,9098],[591,8833],[596,9173],[599,9689],[604,9785],[607,9666],[613,9539],[618,9654],[621,10079],[626,7814],[631,7786],[634,8122],[639,7039],[642,7069],[647,7351],[652,7615],[655,7771],[660,7140],[663,6770],[668,7391],[673,7328],[676,7360],[681,7867],[684,8607],[689,8340],[694,8863],[698,9220],[703,9196],[708,9977],[711,10702],[716,11765],[717,12931],[719,11954],[725,11027],[730,11675],[736,11377],[739,10927],[744,10951],[747,11173],[753,11552],[758,11374],[761,10987],[766,10514],[771,9714],[774,10381],[780,10218],[785,8352],[788,9130],[793,8225],[796,8141],[801,8204],[806,7827],[809,8071],[814,7995],[817,8042],[822,8968],[827,8053],[830,8088],[835,8002],[841,8810],[844,9391],[849,9146],[852,9127],[857,9398],[862,9340],[865,10257],[870,10874],[873,9764],[879,9110],[884,9775],[887,10259],[892,9549],[897,10035],[901,8459],[906,9081],[911,9356],[914,8780],[919,8760],[922,8840],[927,8322],[932,8156],[935,8124],[940,8220],[943,8232],[948,8470],[953,8778],[956,8225],[961,8012],[964,7582],[969,7731],[975,7420],[978,7382],[983,7356],[988,7539],[991,7233],[996,6992],[999,6908],[1004,6675],[1009,6283],[1012,5945],[1017,5899],[1020,5895],[1025,6298],[1030,6182],[1033,6058],[1038,6600],[1041,6013],[1046,5625],[1051,5264],[1054,5108],[1059,4999],[1065,5456],[1068,5434],[1073,5829],[1076,6226],[1081,5978],[1086,5887],[1090,5953],[1095,6065],[1101,5954],[1104,5345],[1109,5090],[1115,4648],[1118,4201],[1123,4150],[1128,4210],[1131,4209],[1136,3805],[1139,3581],[1145,2968],[1150,2997],[1153,2798],[1158,2968],[1163,3197],[1166,3223],[1171,3349],[1174,3255],[1179,3133],[1184,3155],[1187,3245],[1193,3196],[1198,3278],[1201,3367],[1206,3220],[1209,3349],[1214,3335],[1219,3812],[1222,4356],[1227,4503],[1230,4002],[1235,3889],[1241,4169],[1244,3923],[1249,4072],[1254,3831],[1257,3710],[1262,4142],[1268,4525],[1271,5159],[1276,5002],[1282,5602],[1285,6309],[1290,5660],[1293,5533],[1298,5328],[1303,5100],[1306,5112],[1311,5924],[1314,5782],[1319,5619],[1324,6044],[1327,6088],[1332,5759],[1335,6527],[1340,6254],[1346,5886],[1349,5933],[1354,5979],[1359,5351],[1362,5590],[1367,5408],[1370,5670],[1375,5582],[1380,5676],[1383,5831],[1388,5801],[1391,5592],[1394,5490]];
@@ -753,11 +768,11 @@ s9:{enter(el){
    return t})},
 
 s10:{enter(el){
-  const svg=$('#th10',el),P=[[330,765],[440,720],[770,600],[1100,480],[1330,390],[1560,300]],segs=smoothSegs(P);
+  const svg=$('#th10',el),P=[[100,400],[148,400],[580,400],[1012,400],[1444,400],[1820,400]],segs=smoothSegs(P);
   svg.insertAdjacentHTML('beforeend',`<path class="dash" d="${smooth(P)}"/>`+segs.map(d=>`<path class="seg" d="${d}" style="visibility:hidden"/>`).join('')+P.slice(1,5).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13"/>`).join(''));
   const t=head(gsap.timeline(),el);
-  t.from($('#p66',el),{autoAlpha:0,scale:.6,duration:.6,ease:'back.out(2)'},.6).from($('.dash',svg),{autoAlpha:0,duration:1},.8)
-   .from($$('circle',svg),{scale:0,transformOrigin:'50% 50%',duration:.5,ease:'back.out(3)',stagger:.12},1).from($('#p88',el),{autoAlpha:0,scale:.6,duration:.6,ease:'back.out(2)'},1.4)
+  t.from($('.dash',svg),{autoAlpha:0,duration:1},.8)
+   .from($$('circle',svg),{scale:0,transformOrigin:'50% 50%',duration:.5,ease:'back.out(3)',stagger:.12},1)
    .from($('.par',el),{autoAlpha:0,x:120,rotation:20,duration:1.4,ease:'power3.out'},.6);
   gsap.to($('.par',el),{y:-22,rotation:-4,duration:6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2});
   return t},
@@ -765,9 +780,7 @@ s10:{enter(el){
    const t=gsap.timeline(),sg=$$('#th10 .seg',el),cs=$$('#th10 circle',el);
    t.set(sg[i],{visibility:'inherit'}).add(draw(sg[i],.8)).to(cs[i],{fill:'#f8e3a6',attr:{r:17},duration:.4,ease:'back.out(3)'},'>-.1');
    show(t,$$('.nd',el)[i],.5,{y:30});
-   if(i===3){const p=$('#p88',el);t.set(sg[4],{visibility:'inherit'}).add(draw(sg[4],.7),1.1)
-     .to(p,{color:'#120a06',background:'linear-gradient(135deg,#fff0be,#d9ae55 55%,#a67a2a)',borderColor:'#fff0be',boxShadow:'0 0 90px 12px rgba(217,174,85,.7)',scale:1.14,duration:.7,ease:'back.out(2.5)'},1.7)
-     .to($('#p66',el),{opacity:.4,duration:.6},1.7)}
+   if(i===3){t.set(sg[4],{visibility:'inherit'}).add(draw(sg[4],.7),1.1);show(t,$('#held10',el),1.5,{y:40})}
    return t})},
 
 s11:{enter(el){
@@ -779,13 +792,22 @@ s11:{enter(el){
   el=>{const t=gsap.timeline(),f=$$('#gdp .f',el);
    t.to(f.slice(0,8),{opacity:.38,duration:.6},0).to($('#nx',el),{color:'#f8e3a6',scale:1.3,transformOrigin:'0 60%',textShadow:'0 0 60px rgba(217,174,85,.9)',duration:.7,ease:'back.out(3)'},0);
    show(t,$$('.bl',el)[0],.4,{x:-50,y:0});return t},
-  el=>show(gsap.timeline(),$$('.bl',el)[1],0,{x:-50,y:0})
+  el=>{const t=gsap.timeline(),f=$$('#gdp .f',el);
+   t.to([f[2],f[6]],{opacity:1,color:'#f8e3a6',textShadow:'0 0 60px rgba(217,174,85,.9)',duration:.6},0);
+   show(t,$$('.bl',el)[1],.2,{x:-50,y:0});return t}
  ]},
 
-s12:{enter(el){const t=head(gsap.timeline(),el);return this.pn(t,$$('.pn',el)[0],.6)},
+s12:{enter(el){return show(head(gsap.timeline(),el),$$('.fc',el),.6,{y:70,stagger:.2})},
  pn(t,p,at){return t.fromTo(p,{autoAlpha:0,clipPath:'inset(100% 0% 0% 0%)',y:60},{autoAlpha:1,clipPath:'inset(0% 0% 0% 0%)',y:0,duration:1,ease:'power3.out'},at)
    .from($('.pbg',p),{scale:1.4,duration:1.8,ease:'power2.out'},'<').from([$('.pnum',p),$('h3',p),$('p',p)],{autoAlpha:0,y:40,duration:.7,ease:'power3.out',stagger:.12},'<.35')},
- steps:[el=>defs.s12.pn(gsap.timeline(),$$('.pn',el)[1],0),el=>defs.s12.pn(gsap.timeline(),$$('.pn',el)[2],0)]},
+ steps:[
+  el=>show(gsap.timeline(),$$('.ln12',el)[0],0,{x:-50,y:0}),
+  el=>show(gsap.timeline(),$$('.ln12',el)[1],0,{x:-50,y:0}),
+  el=>{const t=gsap.timeline(),B=$('#les12',el);
+   t.to($('#fut12',el),{scale:1.15,autoAlpha:0,duration:.7,ease:'power2.in'},0).set(B,{autoAlpha:1},.7);
+   head(t,B,.7);$$('.pn',B).forEach((p,i)=>defs.s12.pn(t,p,1.1+i*.25));
+   return t}
+ ]},
 
 s13:{enter(el){
   const sd=el._sd=SD($('#sd13',el)),t=head(gsap.timeline(),el);
