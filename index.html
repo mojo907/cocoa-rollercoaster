@@ -9,7 +9,7 @@
 @font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:block}
 @font-face{font-family:'DM Sans';src:url(assets/fonts/dmsans.woff2) format('woff2');font-weight:100 1000;font-display:block}
 :root{--cacao:#120a06;--choc:#24130b;--cocoa:#5b3420;--cream:#f4e9d6;--gold:#d9ae55;--goldhi:#f8e3a6;--hot:#f06a1d}
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;font-variant-numeric:lining-nums tabular-nums!important}
 html,body{height:100%;background:#000;overflow:hidden}
 body{font-family:'DM Sans',system-ui,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--cacao);transform:translate(-50%,-50%) scale(var(--s,1));cursor:default}
@@ -22,13 +22,13 @@ body{font-family:'DM Sans',system-ui,sans-serif;color:var(--cream);-webkit-font-
 .kick{font-weight:600;font-size:26px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 .serif{font-family:Fraunces,Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 30,"WONK" 0;letter-spacing:-.025em;line-height:.98;font-weight:400}
 .it{font-style:italic}
-.gold{background:linear-gradient(100deg,#a67a2a,#d9ae55 18%,#fff0be 36%,#d9ae55 54%,#a67a2a 70%,#f3d58a 86%,#b98a35);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:0 .06em .14em 0}
+.gold{background:linear-gradient(100deg,#cf9f45,#e6c06c 18%,#fff0be 36%,#e6c06c 54%,#cf9f45 70%,#f3d58a 86%,#d6a950);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:0 .06em .14em 0}
 .hot{color:var(--hot)}
 .c,.w{display:inline-block}.w{white-space:nowrap}
-.credit{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:17px;letter-spacing:.03em;color:rgba(244,233,214,.55);white-space:nowrap;text-shadow:0 1px 6px #000}
+.credit{position:absolute;bottom:28px;right:230px;font-size:18px;letter-spacing:.03em;color:rgba(244,233,214,.82);white-space:nowrap;text-shadow:0 1px 6px #000}
 i.ar{display:inline-block;width:.86em;height:.86em;vertical-align:-.08em;font-style:normal}
 i.ar svg{width:100%;height:100%;display:block}
-i.ar.up{color:var(--hot)}i.ar.down{color:var(--cream)}i.ar.left,i.ar.right{color:var(--gold)}
+i.ar.up{color:var(--gold)}i.ar.down{color:var(--hot)}i.ar.left,i.ar.right{color:var(--cream)}
 h2{font-weight:400}
 
 /* overlays */
@@ -42,13 +42,15 @@ h2{font-weight:400}
 #melt svg{position:absolute;left:0;top:0;width:1920px;height:1720px}
 #melt .inter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
 #melt .inter .t{font-size:150px}
-#melt .inter .n{font-size:52px;font-family:Fraunces;font-style:italic}
+#melt .inter .n{font-size:52px;font-family:Fraunces;font-style:italic;color:var(--cream)}
+#melt .inter .kick{font-size:34px;color:var(--goldhi)}
 #hud{position:absolute;inset:0;z-index:30;pointer-events:none}
-#tag{position:absolute;left:44px;bottom:26px;display:flex;align-items:center;gap:16px;font-size:22px;letter-spacing:.06em;color:rgba(244,233,214,.8);text-shadow:0 1px 8px #000}
+#tag{position:absolute;left:44px;bottom:26px;display:flex;align-items:center;gap:16px;font-size:24px;letter-spacing:.06em;color:rgba(244,233,214,.9);text-shadow:0 1px 8px #000;transform-origin:0 100%}
 #tag b{font-weight:600;color:var(--cacao);background:var(--gold);padding:5px 16px;border-radius:99px;letter-spacing:.04em}
-#cnt2{position:absolute;right:48px;bottom:26px;font-size:22px;letter-spacing:.14em;color:rgba(244,233,214,.8);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}
+#cnt2{position:absolute;right:48px;bottom:26px;font-size:24px;letter-spacing:.14em;color:rgba(244,233,214,.9);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}
 #prog{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#a67a2a,#fff0be);box-shadow:0 0 14px rgba(217,174,85,.8);transition:width .8s cubic-bezier(.6,0,.2,1)}
 #fs{position:absolute;right:36px;top:30px;width:46px;height:46px;border:1.5px solid rgba(244,233,214,.35);border-radius:10px;background:rgba(18,10,6,.4);color:var(--cream);cursor:pointer;pointer-events:auto;opacity:.45;display:grid;place-items:center}
+#fastb{display:none;position:absolute;right:98px;top:36px;font-weight:600;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--cacao);background:var(--gold);padding:6px 16px;border-radius:99px}
 #fs:hover{opacity:1}#fs svg{width:22px;height:22px}
 
 /* s1 */
@@ -65,17 +67,26 @@ h2{font-weight:400}
 #chunk{display:grid;gap:6px}
 .sq{width:100px;height:104px;border-radius:9px;background:linear-gradient(145deg,#9a5d36,#5a3019);box-shadow:inset 0 2px 0 rgba(255,225,180,.35),inset 0 -6px 10px rgba(0,0,0,.45);position:relative}
 .sq::after{content:'';position:absolute;inset:16px;border-radius:6px;background:linear-gradient(145deg,#a86a40,#6b3a1f);box-shadow:inset 0 2px 0 rgba(255,225,180,.3),inset 0 -3px 6px rgba(0,0,0,.35)}
-.meter .num{font-size:210px;font-weight:500;font-feature-settings:"lnum","tnum";white-space:nowrap;margin-top:6px}
+.meter .num{font-size:150px;font-weight:500;font-feature-settings:"lnum","tnum";white-space:nowrap;margin-top:6px}
 .meter .num small{font-size:.45em;margin-left:.08em}
 #stamp{left:190px;top:632px;border:6px solid var(--hot);color:var(--hot);padding:14px 30px 16px;border-radius:14px;transform:rotate(-6deg);background:rgba(18,10,6,.75);text-transform:uppercase}
 #stamp span{display:block;font-weight:600;font-size:24px;letter-spacing:.24em}
 #stamp b{display:block;font-family:Fraunces;font-weight:700;font-size:64px;letter-spacing:.01em;line-height:1.05}
+.meter .sub{font-size:28px;color:rgba(244,233,214,.92);margin-top:2px}
+#pgn{font-size:130px}
 #q2{left:126px;top:820px;width:1700px;font-size:96px}
+
+/* key figures */
+.kt{width:830px;height:300px;padding:24px 40px;border-radius:24px;background:rgba(18,10,6,.82);border:1.5px solid rgba(217,174,85,.45);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.kt b{display:inline-block;font-size:140px;font-weight:500;line-height:1;white-space:nowrap}
+.kt>span,.mc p,.card p,.pn p,.nd>span,.card .kick,.mc .kick{text-wrap:balance}
+.kt>span{display:block;font-size:32px;line-height:1.25;margin-top:10px;color:rgba(244,233,214,.94)}
+#kfs{left:134px;top:928px;font-size:44px;white-space:nowrap}
 
 /* s3 */
 .chart{position:absolute;inset:0;width:1920px;height:1080px}
-.chart .grid{stroke:rgba(244,233,214,.14);stroke-width:1.5;stroke-dasharray:3 9}
-.chart .gl,.chart .yl{fill:rgba(244,233,214,.7);font:500 24px 'DM Sans'}
+.chart .grid{stroke:rgba(244,233,214,.2);stroke-width:1.5}
+.chart .gl,.chart .yl{fill:rgba(244,233,214,.88);font:500 30px 'DM Sans'}
 .chart .tick,.chart .base{stroke:rgba(244,233,214,.5);stroke-width:2}
 .chart .ln{fill:none;stroke:url(#lg);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 .chart .glow{fill:none;stroke:#d9ae55;stroke-width:16;stroke-linejoin:round;opacity:.5;filter:blur(12px)}
@@ -84,11 +95,14 @@ h2{font-weight:400}
 .chart .b{fill:var(--cream);font:500 44px Fraunces}
 .chart .s{fill:rgba(244,233,214,.85);font:400 28px 'DM Sans'}
 .chart .big{fill:var(--hot);font:600 92px Fraunces}
+.chart .brk{fill:none;stroke:var(--hot);stroke-width:3;stroke-dasharray:10 8}.chart .brkh{fill:var(--hot)}
+.chart .big2{fill:var(--hot);font:600 68px Fraunces}
 .chart .dot{fill:var(--goldhi);stroke:var(--cacao);stroke-width:3}
 #cnt{left:190px;top:64px}
 #cval{font-size:178px;font-weight:500;font-feature-settings:"lnum","tnum";transform-origin:0 30%;white-space:nowrap;margin-top:4px;text-shadow:0 10px 60px rgba(0,0,0,.8)}
-#m60{left:130px;top:150px;font-size:350px;font-weight:500;line-height:.85;font-feature-settings:"lnum"}
-#mtx{left:138px;top:470px;font-size:58px;width:660px;line-height:1.05}
+#m60{left:130px;top:128px;font-size:250px;font-weight:500;line-height:.85;font-feature-settings:"lnum"}
+#mtx{left:138px;top:352px;font-size:46px;width:680px;line-height:1.08}
+#mso{left:138px;top:866px;width:700px;font-size:40px;line-height:1.1}
 .hv{left:138px;width:700px;display:grid;grid-template-columns:250px 1fr;align-items:center;column-gap:26px;border-top:1.5px solid rgba(217,174,85,.4);padding-top:14px}
 .hv .pc{font:600 84px Fraunces;color:var(--hot);font-feature-settings:"lnum";line-height:1}
 .hv b{display:block;font:500 40px Fraunces}
@@ -147,19 +161,31 @@ h2{font-weight:400}
 #el6 .pt{fill:#fff3cf;filter:drop-shadow(0 0 12px #f8e3a6)}
 #el6 .qb{stroke:var(--hot);fill:var(--hot);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 #el6 .qt{fill:var(--hot);font:600 32px 'DM Sans'}
-#el6 .up{stroke:var(--hot);fill:var(--hot);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+#el6 .up{stroke:var(--gold);fill:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 
 /* s7 */
-#fm{left:122px;top:180px;font-size:142px;white-space:nowrap;text-shadow:0 8px 50px rgba(0,0,0,.9)}
+#fm{left:122px;top:106px;font-size:112px;white-space:nowrap;text-shadow:0 8px 50px rgba(0,0,0,.9)}
 #fm .f{display:inline-block}
 #fm sub{font-size:.5em;vertical-align:baseline;position:relative;top:.22em;margin-left:.02em}
-#fl{left:130px;top:372px;font-size:28px;color:rgba(244,233,214,.88);letter-spacing:.02em}
+#fl{left:130px;top:250px;font-size:28px;color:rgba(244,233,214,.88);letter-spacing:.02em}
 #fl b{color:var(--gold);font-weight:600}
-#fn{left:130px;top:450px;font:italic 500 50px Fraunces;color:var(--hot)}
+#fn{left:130px;top:312px;font:italic 500 46px Fraunces;color:var(--hot)}
+#mcs{left:115px;top:410px;display:grid;grid-template-columns:repeat(4,400px);gap:30px}
+.mc{height:500px;padding:24px 26px;border-radius:22px;background:rgba(18,10,6,.88);border:1.5px solid rgba(217,174,85,.45);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.mc .kick{font-size:22px;letter-spacing:.12em;white-space:normal;line-height:1.25;min-height:56px}
+.mr{display:flex;gap:22px;align-items:flex-end;height:270px;margin:8px 0 16px}
+.mb{width:84px;height:270px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;flex:none}
+.mb i{display:block;background:linear-gradient(#f8e3a6,#d9ae55);border-radius:8px 8px 2px 2px}
+.mc.bad .mb i{background:var(--hot)}
+.mb u{display:block;background:linear-gradient(145deg,#8a5230,#4a2816);border-radius:2px 2px 8px 8px}
+.mc dt{font-weight:600;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.mc dd{font:500 46px Fraunces;line-height:1.05;white-space:nowrap}
+.mc dd.mg{color:var(--goldhi)}.mc dd small{font-size:.62em;margin-left:.12em}
+.mc p{font-size:27px;line-height:1.25}
 .card{width:560px;top:610px;padding:34px 38px 38px;border-radius:24px;background:rgba(18,10,6,.8);border:1.5px solid rgba(217,174,85,.45);box-shadow:0 30px 70px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
 .card h3{font:500 66px Fraunces;letter-spacing:-.02em;margin:10px 0 16px;line-height:1}
 .card p{font-size:31px;line-height:1.25}
-.card.fc{top:290px;width:548px;min-height:362px}
+.card.fc{top:270px;width:548px;min-height:410px}
 .card.fc .kick{white-space:normal;font-size:24px;letter-spacing:.14em;line-height:1.3}
 .card.fc h3{font-size:54px;line-height:1.02}
 .ln12{left:134px;width:1660px;font:500 44px/1.15 Fraunces;letter-spacing:-.01em}
@@ -179,12 +205,12 @@ h2{font-weight:400}
 .cell .f{background:linear-gradient(145deg,#8a5230,#4a2816);box-shadow:inset 0 2px 0 rgba(255,225,180,.3),inset 0 -8px 14px rgba(0,0,0,.5),0 24px 50px rgba(0,0,0,.55)}
 .cell .f::after{content:'';position:absolute;inset:24px;border-radius:12px;background:linear-gradient(145deg,#9a5d36,#5a3019);box-shadow:inset 0 2px 0 rgba(255,225,180,.28),inset 0 -4px 8px rgba(0,0,0,.4)}
 .cell .b{transform:rotateY(180deg);background:#1c0f09;border:2px solid rgba(217,174,85,.4);font:500 132px Fraunces;font-feature-settings:"lnum";gap:.06em;box-shadow:0 24px 50px rgba(0,0,0,.55)}
-.ic{color:var(--hot)}.gh2{color:var(--cream)}
+.ic{color:var(--gold)}.gh2{color:var(--cream)}
 .cell .b i{font-style:normal;opacity:.5;margin-right:.12em}
 .hd{font-size:30px;line-height:1.15;color:rgba(244,233,214,.9)}
 .hd b{display:block;font:600 50px Fraunces;color:var(--cream)}
-.hd.icc b{color:var(--hot)}
-#ill{right:110px;top:96px;border:2px solid var(--hot);color:var(--hot);padding:10px 22px;border-radius:99px;font-weight:600;font-size:24px;letter-spacing:.08em;text-transform:uppercase}
+.hd.icc b{color:var(--gold)}
+#ill,#ill7{right:110px;top:96px;border:2px solid rgba(244,233,214,.75);color:var(--cream);padding:10px 22px;border-radius:99px;font-weight:600;font-size:24px;letter-spacing:.08em;text-transform:uppercase}
 .cm{left:1440px;top:340px;width:400px;font-size:36px;line-height:1.22}
 .cm b{font:600 78px Fraunces;display:block;color:var(--gold);line-height:1.05;margin-bottom:12px;font-feature-settings:"lnum"}
 #nash{left:130px;top:872px;width:1700px;font:500 46px/1.2 Fraunces;letter-spacing:-.01em}
@@ -194,28 +220,31 @@ h2{font-weight:400}
 .nd{top:440px;width:380px}
 .nd small{font:600 24px 'DM Sans';letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
 .nd b{display:block;font:500 48px Fraunces;line-height:1.05;margin:6px 0 10px;font-feature-settings:"lnum"}
-#held10{left:134px;top:850px;width:1400px;font-size:50px;font-weight:500;line-height:1.1}
-.nd span{font-size:27px;line-height:1.2;color:rgba(244,233,214,.88);display:block}
+#held10{left:134px;top:850px;width:1480px;font-size:37px;font-weight:500;line-height:1.1}
+.nd>span{font-size:27px;line-height:1.2;color:rgba(244,233,214,.88);display:block}
 #th10 path{fill:none;stroke-linecap:round}
 #th10 .dash{stroke:rgba(244,233,214,.25);stroke-width:2.5;stroke-dasharray:4 12}
 #th10 .seg{stroke:url(#gth10);stroke-width:6;filter:drop-shadow(0 0 10px rgba(217,174,85,.8))}
 #th10 circle{fill:var(--cacao);stroke:var(--gold);stroke-width:4}
 
 /* s11 */
-#gdp{left:122px;top:150px;font-size:196px;font-weight:500;white-space:nowrap;text-shadow:0 8px 60px rgba(0,0,0,.95)}
+#gdp{left:122px;top:112px;font-size:150px;font-weight:500;white-space:nowrap;text-shadow:0 8px 60px rgba(0,0,0,.95)}
 #gdp .f{display:inline-block}
-.bl{left:134px;width:1000px;text-shadow:0 2px 24px #000,0 0 60px #000}
-.bl .kick{margin-bottom:10px}
-.bl p{font:500 54px Fraunces;line-height:1.08;letter-spacing:-.015em}
-.bl small{display:block;font-size:28px;line-height:1.3;margin-top:12px;color:rgba(244,233,214,.92);max-width:960px}
+.card.mt{top:330px;width:548px;height:480px;padding:30px 36px}
+.card.mt .kick{white-space:normal;font-size:22px;letter-spacing:.12em;line-height:1.3;min-height:58px}
+.card.mt h3{font-size:116px;margin:6px 0 14px;white-space:nowrap}
+.card.mt h3 small{font-size:.42em;letter-spacing:0}
+.card.mt p{font-size:28px;line-height:1.28}
+.card.mt p b{font-weight:600;color:var(--goldhi)}
+#so11{left:134px;top:852px;font-size:46px;white-space:nowrap;text-shadow:0 2px 24px #000}
 
 /* s12 */
 .pn{top:250px;width:548px;height:740px;border-radius:26px;overflow:hidden;border:1.5px solid rgba(217,174,85,.45);box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .pn .pbg{position:absolute;inset:0;background-size:cover}
-.pn .pov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,6,.25) 0%,rgba(18,10,6,.55) 45%,rgba(18,10,6,.96) 78%)}
-.pn .pnum{position:absolute;left:34px;top:6px;font-size:270px;font-weight:300;-webkit-text-stroke:2.5px var(--goldhi);color:transparent;line-height:1}
-.pn h3{position:absolute;left:38px;right:30px;top:400px;font:500 62px Fraunces;line-height:1;letter-spacing:-.02em}
-.pn p{position:absolute;left:38px;right:34px;top:600px;font-size:31px;line-height:1.25}
+.pn .pov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,6,.74) 0%,rgba(18,10,6,.84) 40%,rgba(18,10,6,.97) 72%)}
+.pn .pnum{position:absolute;left:36px;top:26px;font-size:190px;font-weight:500;line-height:1;padding-right:.12em}
+.pn h3{position:absolute;left:38px;right:30px;top:290px;font:500 54px Fraunces;line-height:1;letter-spacing:-.02em}
+.pn p{position:absolute;left:38px;right:34px;top:486px;font-size:30px;line-height:1.28}
 
 /* s13 */
 #gl13{left:1010px;top:140px;width:830px;height:790px;border-radius:28px;background:rgba(18,10,6,.78);border:1.5px solid rgba(217,174,85,.4);backdrop-filter:blur(8px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -226,9 +255,9 @@ h2{font-weight:400}
 #ans13 .a{font-size:132px;font-weight:500;white-space:nowrap}
 #flash{inset:0;background:radial-gradient(circle at 74% 50%,#fff6d8 0%,#f8e3a6 18%,rgba(217,174,85,.6) 40%,transparent 70%);mix-blend-mode:screen}
 #src{inset:0;background:#0e0805;padding:90px 130px}
-#src h2{font-size:120px;margin-bottom:34px}
-#src ul{list-style:none;columns:2;column-gap:80px;font-size:27px;line-height:1.3;width:1660px}
-#src li{margin-bottom:20px;break-inside:avoid;padding-left:26px;position:relative}
+#src h2{font-size:104px;margin-bottom:26px}
+#src ul{list-style:none;columns:2;column-gap:80px;font-size:24px;line-height:1.3;width:1660px}
+#src li{margin-bottom:15px;break-inside:avoid;padding-left:26px;position:relative}
 #src li::before{content:'';position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
 #src li b{color:var(--gold);font-weight:600}
 #thx{right:130px;top:110px;font-size:64px}
@@ -254,11 +283,25 @@ h2{font-weight:400}
   <img class="abs par" src="assets/img/shards.webp" alt="" style="right:-90px;top:-150px;width:520px;opacity:.55;filter:blur(1.5px)">
   <div class="abs kick" style="left:134px;top:150px">Early 2025 · one Milka bar</div>
   <div class="abs" id="bar"><div class="main"></div><div id="chunk"></div></div>
-  <div class="abs meter" style="left:1270px;top:230px"><div class="kick">Weight</div><div class="serif num"><span id="wt">100</span><small>g</small></div></div>
-  <div class="abs meter" style="left:1270px;top:530px"><div class="kick">Price</div><div class="serif num" id="prw">€<span id="pr">1.49</span></div></div>
-  <div class="abs h" id="stamp"><span>May 2026 · German court ruling</span><b>Misled customers</b></div>
+  <div class="abs meter" style="left:1270px;top:140px"><div class="kick">Weight</div><div class="serif num" id="wtw"><span id="wt">100</span><small>g</small></div></div>
+  <div class="abs meter" style="left:1270px;top:345px"><div class="kick">Price</div><div class="serif num" id="prw">€<span id="pr">1.49</span></div></div>
+  <div class="abs meter h" id="pg" style="left:1270px;top:550px"><div class="kick">Price per gram</div><div class="serif num gold" id="pgn" data-f="pg"></div><div class="sub">€1.49 to <span data-f="pg100"></span> per 100 g</div></div>
+  <div class="abs h" id="stamp"><span>13 May 2026 · German court ruling</span><b>Misled customers</b></div>
   <h2 class="abs serif it h" id="q2">Why is chocolate <span class="gold">smaller</span> and <span class="gold">more expensive?</span></h2>
-  <div class="credit">Sources: GB News, FoodNavigator, BBC, Reuters (May 2026)</div>
+  <div class="credit">Sources: Bremen Regional Court, 13 May 2026 (ARD) · Verbraucherzentrale Hamburg · Per gram: own calculation</div>
+</section>
+
+<!-- KEY FIGURES -->
+<section class="slide" id="kf" data-part="1" data-trans="wipe">
+  <div class="shade" style="background:radial-gradient(1400px 800px at 50% 40%,#33190d 0%,#120a06 72%)"></div>
+  <div class="abs kick" style="left:134px;top:84px">Key figures</div>
+  <h2 class="abs serif" style="left:126px;top:128px;font-size:104px;white-space:nowrap">The story <span class="it gold">in four numbers</span></h2>
+  <div class="abs kt" style="left:110px;top:280px"><b class="serif gold" data-f="peak"></b><span>Record cocoa price per tonne, on <span data-f="peakD"></span>.</span></div>
+  <div class="abs kt" style="left:980px;top:280px"><b class="serif hot" data-f="y25"></b><span>Fall in the cocoa price during 2025.</span></div>
+  <div class="abs kt" style="left:110px;top:604px"><b class="serif" data-f="sh0"></b><span>Share of world cocoa from Ivory Coast and Ghana in 2022/23. One year later: <span data-f="sh1"></span>.</span></div>
+  <div class="abs kt" style="left:980px;top:604px"><b class="serif gold" data-f="pg"></b><span>Milka price per gram: €1.49 for 100 g to €1.99 for 90 g.</span></div>
+  <div class="abs serif it" id="kfs">A supply shock in two countries. <span class="gold">A price shock for everyone.</span></div>
+  <div class="credit">Sources: ICE cocoa futures (via Yahoo Finance) · ICCO, 2025 · Bremen Regional Court, 2026</div>
 </section>
 
 <!-- 3 PRICE CHART + MAP -->
@@ -267,17 +310,20 @@ h2{font-weight:400}
     <div class="shade" style="background:radial-gradient(1500px 900px at 55% 30%,#2c170d 0%,#120a06 75%)"></div>
     <svg class="chart" viewBox="0 0 1920 1080"></svg>
     <div class="abs" id="cnt"><div class="kick">Cocoa · US$ per tonne · <span id="cdate">Jan 2023</span></div><div class="serif gold" id="cval">$2,600</div></div>
-    <div class="credit">Data: ICE New York cocoa futures, daily prices (via Yahoo Finance). Peak is the intraday record of 18 Dec 2024. See also Trading Economics.</div>
+    <div class="credit">Source: ICE New York cocoa futures, daily prices (via Yahoo Finance). The record is the intraday high.</div>
   </div>
   <div class="scene h" id="mapScene">
     <div class="bg" style="background-image:url(assets/img/farm.jpg);opacity:.3"></div>
     <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.9),rgba(18,10,6,.55))"></div>
-    <div class="abs serif gold" id="m60"><span id="m60n">60</span>%</div>
-    <div class="abs serif" id="mtx">of the world's cocoa grows in <span class="it gold">two countries.</span></div>
-    <div class="abs hv h" style="top:690px"><div class="pc">−25%</div><div><b>Ivory Coast</b><span>2.24 to 1.67 million tonnes</span></div></div>
-    <div class="abs hv h" style="top:840px"><div class="pc">−31%</div><div><b>Ghana</b><span>654,000 to 449,000 tonnes</span></div></div>
+    <div class="abs kick" style="left:138px;top:84px">The cause of the boom · where cocoa grows</div>
+    <div class="abs serif gold" id="m60"><span id="m60n">58</span>%</div>
+    <div class="abs serif" id="mtx">of the world's cocoa grew in <span class="it gold">two countries</span> in 2022/23.</div>
+    <div class="abs kick" id="mhk" style="left:138px;top:532px">Harvest 2023/24 vs 2022/23</div>
+    <div class="abs hv" style="top:578px"><div class="pc" data-f="civ"></div><div><b>Ivory Coast</b><span>2.24 to 1.67 million tonnes</span></div></div>
+    <div class="abs hv" style="top:716px"><div class="pc" data-f="gha"></div><div><b>Ghana</b><span>654,000 to 449,000 tonnes</span></div></div>
+    <div class="abs serif it" id="mso">Two bad harvests. Their share fell to <span data-f="sh1"></span>. <span class="gold">That started the boom.</span></div>
     <svg class="abs" id="map"></svg>
-    <div class="credit">Harvest 2023/24 vs 2022/23: ICCO · Map: Natural Earth (public domain)</div>
+    <div class="credit">Source: ICCO, Quarterly Bulletin of Cocoa Statistics (2025) · Map: Natural Earth</div>
   </div>
 </section>
 
@@ -290,6 +336,7 @@ h2{font-weight:400}
   <svg class="abs sd" id="sd4" style="left:110px;top:270px;width:880px;height:740px"></svg>
   <div class="abs res h" style="left:1020px;top:500px">Price <i class="ar up"></i></div>
   <div class="abs res h" style="left:1020px;top:640px">Quantity <i class="ar down"></i></div>
+  <div class="credit">Source: ICCO, 2025 (harvest) · ICE cocoa futures (price)</div>
 </section>
 
 <!-- 5 CRASH AND REBOUND -->
@@ -307,6 +354,7 @@ h2{font-weight:400}
   </div>
   <svg class="abs sd" id="sd5" style="left:1230px;top:300px;width:640px;height:538px"></svg>
   <div class="abs gold" id="cap5">Start: the market in balance</div>
+  <div class="credit">Sources: ICCO, 2025 · ICE cocoa futures</div>
 </section>
 
 <!-- 6 ELASTICITY -->
@@ -324,19 +372,20 @@ h2{font-weight:400}
     <div class="i"><small>Suppliers</small><p>Plant new trees. Farm better.</p></div>
     <div class="i"><small>Manufacturers</small><p>Reformulate. Raise prices. Shrink bars.</p></div>
     <div class="i"><small>Consumers</small><p>Switch brands. Buy less.</p></div></div>
-  <div class="credit">Sources: UNCTAD, ICCO, AgEcon Search</div>
+  <div class="credit">Sources: PNAS, 2026 (tree age) · UNCTAD · AgEcon Search</div>
 </section>
 
 <!-- 7 COMPANY RESPONSE -->
 <section class="slide" id="s7" data-part="3" data-trans="wipe">
   <div class="bg" style="background-image:url(assets/img/bar.jpg)"></div>
-  <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.9) 0%,rgba(18,10,6,.7) 55%,rgba(18,10,6,.15) 85%)"></div>
-  <div class="abs kick" style="left:134px;top:96px">The chocolate maker's problem</div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.92) 0%,rgba(18,10,6,.8) 55%,rgba(18,10,6,.5) 100%)"></div>
+  <div class="abs kick" style="left:134px;top:72px">The chocolate maker's problem</div>
   <div class="abs serif" id="fm"><span class="f">Profit</span> <span class="f">=</span> <span class="f">(</span><span class="f" id="fP">P</span> <span class="f">−</span> <span class="f" id="fC">C<sub>v</sub></span><span class="f">)</span> <span class="f">×</span> <span class="f" id="fQ">Q</span> <span class="f">−</span> <span class="f">F</span></div>
-  <div class="abs" id="fl"><b>P</b> price &nbsp;·&nbsp; <b>C<sub style="font-size:.7em">v</sub></b> variable cost &nbsp;·&nbsp; <b>Q</b> quantity sold &nbsp;·&nbsp; <b>F</b> fixed costs</div>
+  <div class="abs" id="fl"><b>P</b> price &nbsp;·&nbsp; <b>C<sub style="font-size:.78em">v</sub></b> variable cost &nbsp;·&nbsp; <b>Q</b> quantity sold &nbsp;·&nbsp; <b>F</b> fixed costs</div>
   <div class="abs h" id="fn">Cocoa costs more. C<sub style="font-size:.6em">v</sub> goes up. Profit goes down.</div>
-  <div class="abs card h" style="left:130px"><div class="kick">Option A</div><h3>Raise the price</h3><p>P goes up. But Q falls if demand is elastic.</p></div>
-  <div class="abs card h" style="left:730px"><div class="kick hot" style="color:var(--hot)">Option B</div><h3>Shrinkflation</h3><p>Same wrapper, less chocolate. The cost per bar goes down.</p></div>
+  <div class="abs" id="ill7">Illustrative numbers · one bar</div>
+  <div class="abs" id="mcs"></div>
+  <div class="credit">Illustrative example, not company data</div>
 </section>
 
 <!-- 8 GAME SETUP -->
@@ -347,9 +396,10 @@ h2{font-weight:400}
   <div class="abs serif pl8" id="p8a" style="left:126px;top:130px">Ivory Coast</div>
   <div class="abs serif it gold" id="vs8">vs</div>
   <div class="abs serif pl8" id="p8b" style="left:300px;top:345px">Ghana</div>
-  <div class="abs" id="tx8">Together, about 60% of world supply. <b style="color:var(--gold);font-weight:600">Cooperation is fragile</b> when each side gains by breaking ranks.</div>
+  <div class="abs" id="tx8">Together, <span data-f="sh0"></span> of world supply in 2022/23. <b style="color:var(--gold);font-weight:600">Cooperation is fragile</b> when each side gains by breaking ranks.</div>
   <div class="abs chip h" style="left:134px"><b class="gold">Keep</b><span>Keep the farmer price and export volume stable. World prices stay high.</span></div>
   <div class="abs chip h" style="left:630px"><b class="hot">Cut</b><span>Lower the price. Sell more. Grab market share.</span></div>
+  <div class="credit">Source: ICCO, 2025</div>
 </section>
 
 <!-- 9 PAYOFF MATRIX -->
@@ -368,12 +418,12 @@ h2{font-weight:400}
     <div class="cell"><div class="f"></div><div class="b"><span class="ic">10</span><i>,</i><span class="gh2">4</span></div></div>
     <div class="cell"><div class="f"></div><div class="b"><span class="ic">6</span><i>,</i><span class="gh2">6</span></div></div>
   </div>
-  <div class="abs" id="leg9">Payoffs: <b class="hot">Ivory Coast</b>, <b>Ghana</b></div>
+  <div class="abs" id="leg9">Payoffs: <b class="ic">Ivory Coast</b>, <b>Ghana</b></div>
   <div class="abs cm h"><b>8, 8</b>Both keep. They share high prices. The best joint outcome.</div>
   <div class="abs cm h"><b>10 vs 4</b>One cuts, one keeps. The cutter sells more and gains. The other loses.</div>
-  <div class="abs cm h"><b>6, 6</b>Both cut. Both end up with less.</div>
-  <div class="abs cm h"><b>10 &gt; 8<br>6 &gt; 4</b>Whatever the other does, cutting pays more. Cut is a dominant strategy.</div>
-  <div class="abs h" id="nash"><span class="gold">Nash equilibrium (6, 6).</span> Worse for both than (8, 8): a prisoner's dilemma. <span class="hot it">Rational alone. Bad together.</span></div>
+  <div class="abs cm h"><b>6, 6</b>Both cut. Both end up with less. Yet cutting always pays more (10&nbsp;&gt;&nbsp;8, 6&nbsp;&gt;&nbsp;4). Cut is a dominant strategy.</div>
+  <div class="abs h" id="nash"><span class="gold">Nash equilibrium (6, 6).</span> Worse for both than (8, 8): a prisoner's dilemma. <span class="hot it" style="display:block">Rational alone. Bad together.</span></div>
+  <div class="credit">Own illustration of a prisoner's dilemma. Payoffs are not real data.</div>
 </section>
 
 <!-- 10 REAL LIFE -->
@@ -383,21 +433,25 @@ h2{font-weight:400}
   <div class="abs kick" style="left:134px;top:84px">Game theory · the evidence</div>
   <h2 class="abs serif" style="left:126px;top:128px;font-size:104px;white-space:nowrap">Does this happen <span class="it gold">in real life?</span></h2>
   <svg class="abs" id="th10" viewBox="0 0 1920 1080" style="inset:0;width:1920px;height:1080px"><defs><linearGradient id="gth10" gradientUnits="userSpaceOnUse" x1="100" x2="1820"><stop offset="0" stop-color="#a67a2a"/><stop offset=".5" stop-color="#fff0be"/><stop offset="1" stop-color="#d9ae55"/></linearGradient></defs></svg>
-  <div class="abs nd h" style="left:134px"><small>February 2026</small><b class="hot">−28.6%</b><span>Ghana cuts its farmer price.</span></div>
-  <div class="abs nd h" style="left:566px"><small>1 March 2026</small><b>Ivory Coast follows</b><span>Buyers refused to pay official prices above world prices.</span></div>
-  <div class="abs nd h" style="left:998px"><small>The gap</small><b>Smuggling = cheating</b><span>Beans cross the border to the higher price. About 160,000 tonnes left Ghana illegally the season before.</span></div>
-  <div class="abs nd h" style="left:1430px"><small>By December</small><b>2,100 vs 1,200</b><span>CFA francs per kilo, Ghana against Ivory Coast. Yet only 20,000 to 30,000 tonnes crossed.</span></div>
-  <div class="abs serif h" id="held10">What held it down: <span class="gold it">a cash shortage among Ghanaian buyers and tougher border enforcement.</span></div>
+  <div class="abs nd h" style="left:134px"><small>12 February 2026</small><b class="hot">−28.6%</b><span>Ghana cuts its farmer price.</span></div>
+  <div class="abs nd h" style="left:566px"><small>4 March 2026</small><b class="hot" data-f="farm"></b><span>Ivory Coast follows. Official prices were above world prices. Unsold beans piled up.</span></div>
+  <div class="abs nd h" style="left:998px"><small>The gap</small><b>Smuggling = cheating</b><span>Beans cross the border to the higher price. In 2023/24, about 160,000 tonnes left Ghana illegally.</span></div>
+  <div class="abs nd h" style="left:1430px"><small>December 2026</small><b><span data-f="g1"></span> vs <span data-f="f1"></span></b><span>per kg, Ghana vs Ivory Coast (2,100 vs 1,200 CFA francs). Yet only 20,000 to 30,000 tonnes crossed into Ghana.</span></div>
+  <div class="abs serif h" id="held10">What held it down: <span class="gold it">a cash shortage among Ghanaian buyers, a smaller harvest in eastern Ivory Coast and tougher border checks.</span></div>
+  <div class="credit">Sources: Reuters (16 Sep 2024, 12 Feb 2026, 3 Dec 2026) · AFP and Ecofin (4 to 5 Mar 2026)</div>
 </section>
 
 <!-- 11 MACRO -->
 <section class="slide" id="s11" data-part="5">
   <div class="bg" style="background-image:url(assets/img/port.jpg)"></div>
-  <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.93) 0%,rgba(18,10,6,.78) 50%,rgba(18,10,6,.12) 88%),linear-gradient(180deg,rgba(18,10,6,.7),transparent 40%)"></div>
-  <div class="abs kick" style="left:134px;top:84px">The big picture · macro</div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.95) 0%,rgba(18,10,6,.88) 55%,rgba(18,10,6,.62) 100%)"></div>
+  <div class="abs kick" style="left:134px;top:72px">The big picture · macro</div>
   <div class="abs serif" id="gdp"><span class="f">GDP</span> <span class="f">=</span> <span class="f">C</span> <span class="f">+</span> <span class="f">I</span> <span class="f">+</span> <span class="f">G</span> <span class="f">+</span> <span class="f" id="nx">NX</span></div>
-  <div class="abs bl h" style="top:412px"><div class="kick">Exports fall · NX = exports − imports</div><p>Cocoa is a major export. Lower world prices cut <span class="gold it">export revenue.</span></p><small>Ivory Coast cut its guaranteed farmer price from 2,800 to 1,200 CFA francs per kg in March 2026. Ghana raised its producer price by 2.4% for the September 2026 season.</small></div>
-  <div class="abs bl h" style="top:738px"><div class="kick">Ivory Coast · the government steps in</div><p>It bought 100,000 tonnes of unsold cocoa for <span class="hot it">280 billion CFA francs.</span></p><small>This supported farmers' incomes and consumption (C). Fiscal support that helps protect GDP.</small></div>
+  <div class="abs card mt h" style="left:110px"><div class="kick">Exports fall · NX = exports − imports</div><h3 class="gold" data-f="xsh"></h3><p>of Ivory Coast's goods exports were cocoa in 2025. Cocoa is a major export. Lower world prices cut <b>export revenue</b>.</p></div>
+  <div class="abs card mt h" style="left:686px"><div class="kick">Ivory Coast · guaranteed farmer price</div><h3 class="hot" data-f="farm"></h3><p>From 2,800 to 1,200 CFA francs per kg in March 2026 (<span data-f="f0"></span> to <span data-f="f1"></span>). Ghana raised its price by 2.4% from 25 September 2026.</p></div>
+  <div class="abs card mt h" style="left:1262px"><div class="kick">Government steps in · C and G</div><h3 class="gold"><span data-f="gov"></span><small> million</small></h3><p>Ivory Coast bought 100,000 tonnes of unsold cocoa for 280 billion CFA francs (<span data-f="gdp"></span> of GDP). This supported farmers' incomes and <b>consumption (C)</b>.</p></div>
+  <div class="abs serif it h" id="so11">Lower prices cut NX. <span class="gold">Fiscal support helps protect GDP.</span></div>
+  <div class="credit">Sources: IMF, 2026 · Reuters, 2026 · Ghana Cocoa Board, 2026 · 1 euro = 655.957 CFA francs (fixed rate)</div>
 </section>
 
 <!-- 12 FUTURE OF CHOCOLATE + LESSONS -->
@@ -406,18 +460,19 @@ h2{font-weight:400}
   <div class="scene" id="fut12">
     <div class="abs kick" style="left:134px;top:68px">The future of chocolate</div>
     <h2 class="abs serif" style="left:126px;top:108px;font-size:104px;white-space:nowrap">Chocolate <span class="it gold">with less cocoa?</span></h2>
-    <div class="abs card fc" style="left:110px"><div class="kick">Mondelēz + Celleste Bio</div><h3>Lab-grown cocoa butter</h3><p>Mondelēz owns Milka, Cadbury and Toblerone.</p></div>
-    <div class="abs card fc" style="left:686px"><div class="kick">Puratos + California Cultured</div><h3>Cell-cultured cocoa powder</h3><p>Cocoa grown from cells.</p></div>
-    <div class="abs card fc" style="left:1262px"><div class="kick">New recipes</div><h3>Less cocoa in the bar</h3><p>Consumers complain that some products no longer taste the same.</p></div>
-    <div class="abs ln12 h" style="top:690px"><span class="hot">Long term:</span> less demand for cocoa beans could threaten exports (NX), farmers' incomes and GDP.</div>
-    <div class="abs ln12 h" style="top:830px"><span class="gold">June 2026:</span> Ghana and Ivory Coast agreed to harmonise farmer prices and coordinate their cocoa marketing.</div>
+    <div class="abs card fc" style="left:110px"><div class="kick">Mondelēz + Celleste Bio</div><h3>Lab-grown cocoa butter</h3><p>Mondelēz joined a $4.5 million funding round in 2024. It owns Milka, Cadbury and Toblerone.</p></div>
+    <div class="abs card fc" style="left:686px"><div class="kick">Puratos + California Cultured</div><h3>Cell-cultured cocoa powder</h3><p>Cocoa grown from cells. A first product is planned for late 2026.</p></div>
+    <div class="abs card fc" style="left:1262px"><div class="kick">New recipes</div><h3>Less cocoa in the bar</h3><p>Consumers complain about the taste. Hershey returns to its original recipes from 2027.</p></div>
+    <div class="abs ln12 h" style="top:716px"><span class="hot">The economics:</span> less demand for cocoa beans means lower exports (NX) for Ivory Coast and Ghana. That could hit farmers' incomes and GDP.</div>
+    <div class="credit">Sources: FoodNavigator, 2024 · Puratos, 2026 · Reuters, 20 May 2026</div>
   </div>
   <div class="scene h" id="les12">
     <div class="abs kick" style="left:134px;top:68px">Conclusion</div>
     <h2 class="abs serif" style="left:126px;top:108px;font-size:104px;white-space:nowrap">Three lessons <span class="it gold">from the crisis</span></h2>
-    <div class="abs pn" style="left:110px"><div class="pbg" style="background-image:url(assets/img/farm.jpg);background-position:30% center"></div><div class="pov"></div><div class="pnum serif it">1</div><h3>One export is a risk</h3><p>The crisis shows the danger of depending heavily on one export.</p></div>
-    <div class="abs pn" style="left:686px"><div class="pbg" style="background-image:url(assets/img/port.jpg);background-position:85% center"></div><div class="pov"></div><div class="pnum serif it">2</div><h3>Diversify suppliers</h3><p>Companies: buy from several countries and protect against price swings.</p></div>
-    <div class="abs pn" style="left:1262px"><div class="pbg" style="background-image:url(assets/img/bar.jpg);background-position:82% center"></div><div class="pov"></div><div class="pnum serif it">3</div><h3>Cooperate and process locally</h3><p>Cocoa countries need to adapt.</p></div>
+    <div class="abs pn" style="left:110px"><div class="pbg" style="background-image:url(assets/img/farm.jpg);background-position:30% center"></div><div class="pov"></div><div class="pnum serif it gold">1</div><h3>Countries: do not depend on one export</h3><p>Cocoa was <span data-f="xsh"></span> of Ivory Coast's goods exports in 2025. Spread earnings across more products.</p></div>
+    <div class="abs pn" style="left:686px"><div class="pbg" style="background-image:url(assets/img/port.jpg);background-position:85% center"></div><div class="pov"></div><div class="pnum serif it gold">2</div><h3>Companies: diversify and hedge</h3><p>Buy from suppliers beyond West Africa. Lock in cocoa prices with futures contracts.</p></div>
+    <div class="abs pn" style="left:1262px"><div class="pbg" style="background-image:url(assets/img/bar.jpg);background-position:82% center"></div><div class="pov"></div><div class="pnum serif it gold">3</div><h3>Cocoa countries: cooperate and process locally</h3><p>June 2026: Ghana and Ivory Coast agreed to harmonise farmer prices. Processing beans at home captures more value.</p></div>
+    <div class="credit">Sources: IMF, 2026 · Reuters, 17 Jun 2026</div>
   </div>
 </section>
 
@@ -436,16 +491,19 @@ h2{font-weight:400}
   <div class="abs h" id="src">
     <h2 class="serif gold">Sources</h2><div class="abs serif it" id="thx">Thank you. Questions?</div>
     <ul>
-      <li><b>ICCO</b> · Cocoa production by country, 2022/23 vs 2023/24. Quarterly Bulletin of Cocoa Statistics, November 2025.</li>
-      <li><b>Trading Economics</b> · Cocoa price history.</li>
-      <li><b>ICE New York cocoa futures</b> · Daily prices 2023 to 2026, via Yahoo Finance (chart line).</li>
-      <li><b>IMF via FRED</b> · Global price of cocoa, monthly (series PCOCOUSDM).</li>
-      <li><b>GB News, FoodNavigator, BBC, Reuters</b> · Milka shrinkflation court ruling, May 2026.</li>
-      <li><b>UNCTAD</b> · Chocolate price hikes: a bittersweet reason to care about climate change.</li>
-      <li><b>AgEcon Search</b> · Record 284986 (cocoa supply and demand elasticities).</li>
-      <li><b>Game theory in real life</b> · Barchart, Trading Economics, MyJoyOnline, Nasdaq, Ecofin Agency.</li>
-      <li><b>Macro and the future of chocolate</b> · Ghana News Agency, APA News, Ivorian Press Agency, Ghana Presidency, Celleste Bio / Mondelēz, Puratos, Ingredients Network.</li>
-      <li><b>Payoff matrix</b> · Illustrative numbers. Made up to show the logic, not real findings.</li>
+      <li><b>ICE New York cocoa futures</b> · Daily prices 2023 to 2026, via Yahoo Finance (CC=F). Chart line and all price figures.</li>
+      <li><b>Reuters, 31 Dec 2024</b> · Record high of $12,931 per tonne.</li>
+      <li><b>ICCO</b> · Quarterly Bulletin of Cocoa Statistics, Vol. LI No. 2, May 2025. Production by country, 2022/23 and 2023/24.</li>
+      <li><b>Bremen Regional Court, 13 May 2026</b> (ARD tagesschau) · <b>Verbraucherzentrale Hamburg</b> · Milka ruling, weights and prices. The ruling can still be appealed.</li>
+      <li><b>PNAS, 29 Sep 2026</b> · Cocoa trees need three to five years to bear fruit. <b>UNCTAD</b> · <b>AgEcon Search</b> record 284986 (elasticities).</li>
+      <li><b>Reuters, 12 Feb 2026</b> · Ghana cuts its farmer price. <b>AFP and Ecofin, 4 to 5 Mar 2026</b> · Ivory Coast cuts its farmer price.</li>
+      <li><b>Reuters, 16 Sep 2024</b> · 160,000 tonnes smuggled out of Ghana in 2023/24. <b>Reuters, 3 Dec 2026</b> · Price gap and smuggling.</li>
+      <li><b>Ghana Cocoa Board, 25 Sep 2026</b> · Producer price for 2026/27.</li>
+      <li><b>Reuters, 16 Feb 2026</b> · <b>Africanews, 7 Aug 2026</b> · Ivory Coast buys 100,000 tonnes of unsold cocoa.</li>
+      <li><b>IMF</b> · World Economic Outlook, Oct 2026 (GDP). Country Report 26/033 (cocoa in exports). <b>BCEAO</b> · 1 euro = 655.957 CFA francs.</li>
+      <li><b>Reuters, 17 Jun 2026</b> · Ghana and Ivory Coast agree to harmonise farmer prices.</li>
+      <li><b>FoodNavigator, 5 Dec 2024</b> · <b>Puratos, 24 Feb 2026</b> · <b>Reuters, 20 May 2026</b> · Cocoa alternatives and recipes.</li>
+      <li><b>Payoff matrix and margin example</b> · Illustrative numbers. Made up to show the logic.</li>
       <li><b>Map</b> · Natural Earth, public domain.</li>
     </ul>
   </div>
@@ -454,7 +512,8 @@ h2{font-weight:400}
 <canvas id="dust" width="1920" height="1080"></canvas>
 <div id="vig"></div>
 <div id="hud"><div id="tag"><b></b><span></span></div><div id="cnt2"></div><div id="prog"></div>
-  <button id="fs" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div id="fastb">Fast mode · F</div>
+  <button id="fs" title="Fullscreen (M)" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div id="thread"></div>
 <div id="melt"><svg viewBox="0 0 1920 1720"><defs><linearGradient id="mgr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a150c"/><stop offset=".6" stop-color="#3d2011"/><stop offset="1" stop-color="#5b3018"/></linearGradient></defs><path id="mp" fill="url(#mgr)" stroke="#d9ae55" stroke-opacity=".5" stroke-width="3"/></svg>
   <div class="inter"><div class="kick p"></div><div class="serif it gold t"></div><div class="n"></div></div></div>
@@ -466,20 +525,21 @@ h2{font-weight:400}
 /* ================= CONFIG: edit names here ================= */
 const TEAM=['Joé','Maëa','Kira','Naud','Chelsea'];
 const PARTS=['The story','Supply and demand','Elasticity','Game theory','Macro and conclusion'];
-const TITLES=['Title','The hook: Milka','Price chart and map','The boom','Crash and rebound','Short run vs long run','Company response','The players','Payoff matrix','Real life: cuts and smuggling','GDP and government support','Future of chocolate and lessons','Class exercise'];
+const TITLES=['Title','The hook: Milka','Key figures','Price chart and map','The boom','Crash and rebound','Short run vs long run','Company response','The players','Payoff matrix','Real life: cuts and smuggling','GDP and government support','Future of chocolate and lessons','Class exercise'];
 const NOTES={
 s1:"Welcome. Our topic is the price of cocoa. In three years it went up more than four times, crashed, and came back. We call it the cocoa rollercoaster. We explain it with four tools from class: supply and demand, elasticity, game theory and GDP.",
-s2:"Start with something you can hold. Early 2025: the Milka bar goes from 100g to 90g. [CLICK] The price goes from €1.49 to €1.99. [CLICK] May 2026: a German court rules that this misled customers. [CLICK] So our question today: why is chocolate smaller and more expensive?",
-s3:"The answer starts here. Spring 2023: under $3,000 per tonne. December 2024: record high, about $12,900. More than 4 times higher. [CLICK] 2025: prices fall by about half, minus 48%. The biggest yearly fall on record. February 2026: back below $3,000. [CLICK] Autumn 2026: back up to about $5,500, on fears of a bad harvest. El Niño. [CLICK] Where does cocoa come from? Ivory Coast and Ghana normally grow about 60%. [CLICK] In the 2023/24 harvest, output fell 25% in Ivory Coast and 31% in Ghana. When the two biggest producers have a bad year, the whole world feels it. That started the boom. Over to Maëa.",
+s2:"Start with something you can hold. One Milka bar, early 2025. [CLICK] The bar goes from 100g to 90g. The price goes from €1.49 to €1.99. Less chocolate for more money. That is 48% more per gram. [CLICK] May 2026: a German court rules that this misled customers. [CLICK] So our question today: why is chocolate smaller and more expensive?",
+kf:"Four numbers to remember. One: the cocoa price hit a record of $12,931 per tonne on 18 December 2024. Two: in 2025 it fell 48%. Three: 58% of the world's cocoa came from two countries, Ivory Coast and Ghana, before the bad harvests. Four: the Milka bar now costs 48% more per gram. The rest of the talk explains these four numbers.",
+s3:"The price of cocoa, day by day. End of March 2023: $2,917 per tonne. On 18 December 2024: a record of $12,931. That is 4.4 times higher. [CLICK] In 2025 the price fell 48%. On 27 February 2026 it hit a low of $2,798. From peak to low: minus 78%. [CLICK] By late October 2026 it was back at $5,490, on fears of a bad harvest. El Niño. [CLICK] What caused the boom? In 2022/23, 58% of the world's cocoa grew in two countries: Ivory Coast and Ghana. In the 2023/24 harvest, output fell 25% in Ivory Coast and 31% in Ghana. Their share fell to 49%. Two bad harvests, less supply. That started the boom. Over to Maëa.",
 s4:"The boom in one diagram. Supply and demand meet at the glowing point. [CLICK] Bad harvests: at every price, farmers can offer less cocoa. The supply curve shifts left. The equilibrium climbs up the demand curve. Price goes up, quantity goes down.",
-s5:"Same diagram, four shocks. [CLICK] Bad harvest: supply moves left. Price up, quantity down. That is the boom. [CLICK] People buy less: demand moves left. Price down, quantity down. [CLICK] Good harvest: supply moves right. Price down, quantity up. Together these two made the crash. [CLICK] El Niño fears: expected supply moves left. Price goes up again. That is the rebound. Over to Kira.",
+s5:"Same diagram, four shocks. [CLICK] Bad harvest: supply moves left. Price up, quantity down. That is the boom. [CLICK] The crash has two causes. People buy less: demand moves left. Then a good harvest: supply moves right. Both push the price down. [CLICK] El Niño fears: expected supply moves left. Price goes up again. That is the rebound. Over to Kira.",
 s6:"Why did the price move so much? Elasticity. In the short run nobody can adjust. New cocoa trees take 3 to 5 years. Cocoa is a core ingredient. Consumers keep buying: it is an affordable indulgence. The curve is steep. A big price rise, and quantity barely moves. [CLICK] In the long run everyone adjusts. Farmers plant new trees. Manufacturers reformulate, raise prices and shrink bars. Consumers switch brands and buy less. The curve gets flatter. The same price rise now loses a lot more quantity.",
-s7:"What does a chocolate maker do? Profit equals price minus variable cost, times quantity, minus fixed costs. [CLICK] Cocoa sits in the variable cost. When cocoa costs more, the margin shrinks. [CLICK] Option A: raise the price. That works while demand is inelastic. It gets risky when customers become price sensitive. [CLICK] Option B: shrinkflation. Keep the wrapper, give less chocolate. The cost per bar goes down. This is the Milka story. Over to Naud.",
-s8:"Cooperation is fragile when each side gains by breaking ranks. Two players: Ivory Coast and Ghana. Together they provide about 60% of world supply. [CLICK] Each has two strategies. Keep: keep the farmer price and export volume stable. That keeps world prices high. Cut: lower the price and sell more to grab market share.",
-s9:"The payoff matrix. The numbers are illustrative. We made them up to show the logic. [CLICK] Both keep: 8 and 8. They share high prices. The best joint outcome. [CLICK] One cuts while the other keeps: the cutter sells more and gets 10. The other gets 4. [CLICK] Both cut: 6 and 6. [CLICK] Whatever the other does, cutting pays more. 10 beats 8, and 6 beats 4. Cut is a dominant strategy. So both cut and end up at 6, 6. That is the Nash equilibrium. It is worse for both than 8, 8. This is the prisoner's dilemma. Individually rational choices lead to a collectively bad outcome.",
-s10:"Does this happen in real life? [CLICK] In February 2026, Ghana cut its farmer price by 28.6%. [CLICK] Ivory Coast followed on 1 March. Both cuts were forced by the market. Buyers refused to pay official prices above world prices. So it was not a surprise betrayal. Both governments say they coordinate. But it shows the pressure. [CLICK] Between the two cuts, a gap opened. That brings the cheating problem. When one country pays more, beans are smuggled across the border to get that price. About 160,000 tonnes of Ghanaian cocoa left illegally the season before. Analysts say the risk rises when the gap passes 400 dollars a tonne. [CLICK] By December, Ghana offered 2,100 CFA francs per kilo against 1,200 in Ivory Coast. Yet only 20,000 to 30,000 tonnes crossed. A cash shortage among Ghanaian buyers and tougher border enforcement held it down. Over to Chelsea.",
-s11:"Zoom out to the whole economy. The GDP formula: Y equals C plus I plus G plus NX. [CLICK] Cocoa is a major export for Ghana and Ivory Coast. NX is exports minus imports. Falling world prices reduce export revenue. That puts downward pressure on GDP, farmers' incomes and growth. Ivory Coast reduced its guaranteed farmer price from 2,800 to 1,200 CFA francs per kg in March 2026. Ghana increased its producer price by 2.4% for the September 2026 season. [CLICK] Government intervention in Ivory Coast. Exporters stopped buying enough cocoa. Farmers were left with unsold beans. The government bought 100,000 tonnes of unsold cocoa with 280 billion CFA francs. That supported farmers' incomes and rural consumption, C. In macroeconomics this acts as fiscal support. It helps protect GDP.",
-s12:"The future of chocolate. High cocoa prices pushed manufacturers to explore alternatives. Mondelēz owns Milka, Cadbury and Toblerone. It partnered with Celleste Bio to develop laboratory-grown cocoa butter. Puratos partnered with California Cultured to develop cell-cultured cocoa powder. Manufacturers also reformulate chocolate and reduce cocoa content to control costs. Some consumers complain that products no longer taste the same. [CLICK] Long term, more lab-grown cocoa could reduce dependence on cocoa beans. Demand for cocoa exports from Ghana and Ivory Coast could fall. That could threaten export revenue, NX, farmers' incomes and GDP. [CLICK] Cooperation. In June 2026, Ghana and Ivory Coast agreed to harmonise farmer prices and coordinate their cocoa marketing. The aim: more bargaining power and protected farmer incomes. [CLICK] Conclusion. One: the crisis shows the risks of depending heavily on one export. Two: companies should diversify suppliers and protect against price fluctuations. Three: cocoa-producing countries need to adapt through cooperation and local processing.",
+s7:"What does a chocolate maker do? Profit equals price minus variable cost, times quantity, minus fixed costs. Take one bar, with illustrative numbers. Price €2.00, variable cost €1.20, margin €0.80. [CLICK] Cocoa sits in the variable cost. The cost rises to €1.60. The margin falls to €0.40. That is minus 50%. [CLICK] Option A: raise the price to €2.40. The margin is back at €0.80. But quantity falls if demand is elastic. [CLICK] Option B: shrinkflation. Same price, less chocolate. The cost per bar falls back to about €1.30. The margin is about €0.70. This is the Milka story. Over to Naud.",
+s8:"Cooperation is fragile when each side gains by breaking ranks. Two players: Ivory Coast and Ghana. Together they grew 58% of the world's cocoa in 2022/23. [CLICK] Each has two strategies. Keep: keep the farmer price and export volume stable. That keeps world prices high. Cut: lower the price and sell more to grab market share.",
+s9:"The payoff matrix. The numbers are illustrative. We made them up to show the logic. [CLICK] Both keep: 8 and 8. They share high prices. The best joint outcome. [CLICK] One cuts while the other keeps: the cutter sells more and gets 10. The other gets 4. [CLICK] Both cut: 6 and 6. Whatever the other does, cutting pays more. 10 beats 8, and 6 beats 4. Cut is a dominant strategy. So both cut and end up at 6, 6. That is the Nash equilibrium. It is worse for both than 8, 8. This is the prisoner's dilemma. Individually rational choices lead to a collectively bad outcome.",
+s10:"Does this happen in real life? [CLICK] On 12 February 2026, Ghana cut its farmer price by 28.6%. On 4 March, Ivory Coast followed with a cut of 57%. Both cuts were forced by the market. Official prices were above world prices and unsold beans piled up. So it was not a surprise betrayal. But it shows the pressure. [CLICK] When prices differ, a gap opens. That brings the cheating problem. Beans are smuggled across the border to the higher price. In the 2023/24 season, about 160,000 tonnes left Ghana illegally. That was more than a third of its harvest. [CLICK] By December 2026, Ghana paid about 2,100 CFA francs per kilo against 1,200 in Ivory Coast. That is €3.20 against €1.83, or 75% more. Yet only 20,000 to 30,000 tonnes crossed into Ghana. Three things held it down: a cash shortage among Ghanaian buyers, a smaller harvest in eastern Ivory Coast and tougher border checks. Over to Chelsea.",
+s11:"Zoom out to the whole economy. The GDP formula: Y equals C plus I plus G plus NX. [CLICK] NX is exports minus imports. Cocoa is a major export. In 2025 it was 38% of Ivory Coast's goods exports. Falling world prices reduce export revenue. That puts downward pressure on GDP, farmers' incomes and growth. Ivory Coast cut its guaranteed farmer price from 2,800 to 1,200 CFA francs per kg in March 2026. That is minus 57%, from €4.27 to €1.83. Ghana raised its producer price by 2.4% from 25 September 2026. [CLICK] Government intervention in Ivory Coast. Exporters stopped buying enough cocoa. Farmers were left with unsold beans. The government bought 100,000 tonnes of unsold cocoa for 280 billion CFA francs. That is about €427 million, or 0.45% of GDP. It supported farmers' incomes and rural consumption, C. In macroeconomics this acts as fiscal support. It helps protect GDP.",
+s12:"The future of chocolate. High cocoa prices pushed manufacturers to explore alternatives. Mondelēz owns Milka, Cadbury and Toblerone. In 2024 it invested in Celleste Bio, which develops lab-grown cocoa butter. Puratos works with California Cultured on cell-cultured cocoa powder. Manufacturers also reformulate chocolate and reduce cocoa content to control costs. Some consumers complain that products no longer taste the same. [CLICK] The economics. Long term, more lab-grown cocoa could reduce demand for cocoa beans. Exports from Ghana and Ivory Coast could fall. That could threaten export revenue, NX, farmers' incomes and GDP. [CLICK] Conclusion. One: countries should not depend on one export. Cocoa was 38% of Ivory Coast's goods exports in 2025. Two: companies should diversify suppliers beyond West Africa and hedge with futures contracts. Three: cocoa countries need to cooperate and process locally. In June 2026, Ghana and Ivory Coast agreed to harmonise farmer prices.",
 s13:"Your turn. El Niño damages the 2027 harvest. Which curve moves? What happens to price and quantity? Take two or three answers. [CLICK] Supply shifts left. Price up, quantity down. The same story as the boom. [CLICK] Sources. Thank you. Questions?"
 };
 const PRICE=[[2,2572],[5,2605],[10,2633],[16,2641],[19,2569],[24,2592],[29,2611],[32,2583],[37,2581],[40,2564],[45,2692],[51,2732],[54,2707],[59,2800],[64,2761],[67,2702],[72,2628],[75,2738],[80,2874],[85,2902],[88,2917],[93,2914],[99,2922],[102,3002],[107,3054],[110,3171],[115,3176],[120,3171],[123,3052],[128,3229],[131,3226],[136,3000],[141,3023],[144,3017],[150,3007],[155,3056],[158,3149],[163,3186],[166,3188],[172,3138],[177,3212],[180,3318],[186,3277],[191,3296],[194,3307],[199,3433],[204,3417],[207,3529],[212,3543],[215,3510],[220,3319],[225,3321],[228,3413],[233,3329],[236,3430],[241,3606],[247,3560],[250,3609],[255,3849],[260,3621],[263,3595],[268,3500],[271,3418],[276,3431],[281,3435],[284,3490],[289,3635],[292,3694],[297,3735],[302,3826],[305,3865],[310,3883],[313,3991],[318,3939],[323,4034],[327,4219],[332,4438],[337,4271],[340,4340],[345,4375],[348,4244],[353,4309],[359,4283],[362,4196],[368,4260],[373,4162],[376,4323],[382,4458],[387,4634],[390,4672],[395,4822],[400,5189],[403,5805],[408,6001],[411,5706],[417,6169],[422,6755],[425,6826],[430,7170],[435,7329],[438,7405],[443,8027],[446,8939],[451,9843],[457,9949],[460,9795],[465,10411],[470,11001],[473,11311],[478,10584],[481,10729],[486,9183],[491,8571],[494,9678],[499,8751],[502,7348],[507,7536],[513,8780],[516,9331],[521,9408],[526,9687],[529,10810],[534,9938],[540,7978],[543,7397],[548,7773],[554,7693],[557,8441],[562,8320],[565,7689],[570,8227],[575,7716],[578,7562],[583,8223],[586,9098],[591,8833],[596,9173],[599,9689],[604,9785],[607,9666],[613,9539],[618,9654],[621,10079],[626,7814],[631,7786],[634,8122],[639,7039],[642,7069],[647,7351],[652,7615],[655,7771],[660,7140],[663,6770],[668,7391],[673,7328],[676,7360],[681,7867],[684,8607],[689,8340],[694,8863],[698,9220],[703,9196],[708,9977],[711,10702],[716,11765],[717,12931],[719,11954],[725,11027],[730,11675],[736,11377],[739,10927],[744,10951],[747,11173],[753,11552],[758,11374],[761,10987],[766,10514],[771,9714],[774,10381],[780,10218],[785,8352],[788,9130],[793,8225],[796,8141],[801,8204],[806,7827],[809,8071],[814,7995],[817,8042],[822,8968],[827,8053],[830,8088],[835,8002],[841,8810],[844,9391],[849,9146],[852,9127],[857,9398],[862,9340],[865,10257],[870,10874],[873,9764],[879,9110],[884,9775],[887,10259],[892,9549],[897,10035],[901,8459],[906,9081],[911,9356],[914,8780],[919,8760],[922,8840],[927,8322],[932,8156],[935,8124],[940,8220],[943,8232],[948,8470],[953,8778],[956,8225],[961,8012],[964,7582],[969,7731],[975,7420],[978,7382],[983,7356],[988,7539],[991,7233],[996,6992],[999,6908],[1004,6675],[1009,6283],[1012,5945],[1017,5899],[1020,5895],[1025,6298],[1030,6182],[1033,6058],[1038,6600],[1041,6013],[1046,5625],[1051,5264],[1054,5108],[1059,4999],[1065,5456],[1068,5434],[1073,5829],[1076,6226],[1081,5978],[1086,5887],[1090,5953],[1095,6065],[1101,5954],[1104,5345],[1109,5090],[1115,4648],[1118,4201],[1123,4150],[1128,4210],[1131,4209],[1136,3805],[1139,3581],[1145,2968],[1150,2997],[1153,2798],[1158,2968],[1163,3197],[1166,3223],[1171,3349],[1174,3255],[1179,3133],[1184,3155],[1187,3245],[1193,3196],[1198,3278],[1201,3367],[1206,3220],[1209,3349],[1214,3335],[1219,3812],[1222,4356],[1227,4503],[1230,4002],[1235,3889],[1241,4169],[1244,3923],[1249,4072],[1254,3831],[1257,3710],[1262,4142],[1268,4525],[1271,5159],[1276,5002],[1282,5602],[1285,6309],[1290,5660],[1293,5533],[1298,5328],[1303,5100],[1306,5112],[1311,5924],[1314,5782],[1319,5619],[1324,6044],[1327,6088],[1332,5759],[1335,6527],[1340,6254],[1346,5886],[1349,5933],[1354,5979],[1359,5351],[1362,5590],[1367,5408],[1370,5670],[1375,5582],[1380,5676],[1383,5831],[1388,5801],[1391,5592],[1394,5490]];
@@ -492,6 +552,25 @@ const fmt=n=>n.toLocaleString('en-US');
 const AR={up:0,right:90,down:180,left:270};
 $$('i.ar').forEach(i=>{const d=[...i.classList].find(c=>c in AR);i.innerHTML=`<svg viewBox="0 0 24 24" style="transform:rotate(${AR[d]}deg)"><path d="M12 21V4M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`});
 $('#team').textContent=TEAM.filter(Boolean).join(' · ');
+
+/* ---------- every figure on the slides is computed and checked here ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dstr=d=>{const x=new Date(Date.UTC(2023,0,1+d));return x.getUTCDate()+' '+MON[x.getUTCMonth()]+' '+x.getUTCFullYear()};
+const pct=(a,b)=>Math.round((b/a-1)*100),sgn=n=>(n>0?'+':'−')+Math.abs(n)+'%',eur=v=>'€'+v.toFixed(2);
+const pAt=d=>PRICE.find(r=>r[0]>=d),PK=PRICE.reduce((a,b)=>b[1]>a[1]?b:a),LO=PRICE.filter(r=>r[0]>PK[0]).reduce((a,b)=>b[1]<a[1]?b:a),P0=pAt(88),PE=PRICE[PRICE.length-1];
+const CFA=655.957; // CFA francs per euro, fixed peg
+const ICCO={civ:[2241,1674],gha:[654,449],world:[5016,4368]}; // thousand tonnes, 2022/23 and 2023/24 (ICCO QBCS Vol. LI No. 2)
+const share=i=>Math.round((ICCO.civ[i]+ICCO.gha[i])/ICCO.world[i]*100);
+const N={y25:pct(pAt(730)[1],pAt(1095)[1]),p2l:pct(PK[1],LO[1]),pg:pct(1.49/100,1.99/90),farm:pct(2800,1200),gap:pct(1200,2100),gov:Math.round(280e9/CFA/1e6),civ:pct(...ICCO.civ),gha:pct(...ICCO.gha),sh0:share(0),sh1:share(1),
+  xsh:Math.round(6047/15852*100), // cocoa in Ivory Coast goods exports 2025, billions of CFA francs (IMF Country Report 26/033)
+  gdp:(280/62366*100).toFixed(2)}; // 280 bn CFA francs over 2026 GDP of 62,366 bn (IMF WEO, Oct 2026)
+console.assert(PK[1]===12931&&N.y25===-48&&N.p2l===-78&&N.pg===48&&N.farm===-57&&N.gov===427&&N.civ===-25&&N.gha===-31&&N.sh0===58&&N.sh1===49&&N.xsh===38&&N.gdp==='0.45'&&N.gap===75,'Figure check failed',N);
+const FT={peak:'$'+fmt(PK[1]),peakD:dstr(PK[0]),low:'$'+fmt(LO[1]),lowD:dstr(LO[0]),end:'$'+fmt(PE[1]),endD:dstr(PE[0]),y25:sgn(N.y25),p2l:sgn(N.p2l),pg:sgn(N.pg),pg100:eur(1.99/90*100),farm:sgn(N.farm),f0:eur(2800/CFA),f1:eur(1200/CFA),g1:eur(2100/CFA),gov:'€'+N.gov,civ:sgn(N.civ),gha:sgn(N.gha),sh0:N.sh0+'%',sh1:N.sh1+'%',xsh:N.xsh+'%',gdp:N.gdp+'%',gap:N.gap+'%'};
+$$('[data-f]').forEach(e=>{e.textContent=FT[e.dataset.f]});
+/* margin example (illustrative): [label, one-line reading, price, variable cost] */
+const MC=[['Before','One bar, before the boom.',2,1.2],['Cocoa price shock','Cocoa costs more. The margin halves.',2,1.6],['Option A · raise the price','The margin is back. But Q falls if demand is elastic.',2.4,1.6],['Option B · shrinkflation','Same wrapper, less chocolate. The cost per bar falls back.',2,1.3]];
+console.assert(pct(MC[0][2]-MC[0][3],MC[1][2]-MC[1][3])===-50&&eur(MC[2][2]-MC[2][3])==='€0.80'&&eur(MC[3][2]-MC[3][3])==='€0.70','Margin check failed');
+$('#mcs').innerHTML=MC.map(([k,p,P,C],i)=>`<div class="mc${i?' h':''}${i===1?' bad':''}"><div class="kick">${k}</div><div class="mr"><div class="mb"><i style="height:${(P-C)*110}px"></i><u style="height:${C*110}px"></u></div><dl><dt>Price</dt><dd>${eur(P)}</dd><dt>Variable cost</dt><dd>${eur(C)}</dd><dt>Margin</dt><dd class="${i===1?'hot':'mg'}">${eur(P-C)}${i===1?` <small>${sgn(pct(MC[0][2]-MC[0][3],P-C))}</small>`:''}</dd></dl></div><p>${p}</p></div>`).join('');
 $('#bar .main').innerHTML='<div class="sq"></div>'.repeat(27);$('#chunk').innerHTML='<div class="sq"></div>'.repeat(3);
 
 function chars(el){ // split text nodes into letters; child elements stay whole
@@ -529,7 +608,7 @@ function SD(svg){
     [g('.eq'),g('.halo')].forEach(e=>setA(e,{cx:X(Q),cy:Y(P)}));setA(g('.eq0'),{cx:X(50),cy:Y(50)});g('.eq0').style.opacity=mv?1:0;
     g('.guide').setAttribute('d',`M${ox},${Y(P)}H${X(Q)}V${oy}`);g('.gd0').setAttribute('d',`M${ox},${Y(50)}H${X(50)}V${oy}`);g('.gd0').style.opacity=mv?.45:0;
     g('.ap').setAttribute('d',arrowD(ox,Y(50),ox,Y(P)));g('.aq').setAttribute('d',arrowD(X(50),oy,X(Q),oy));
-    g('.ap').style.color=P>50?'#f06a1d':'#f4e9d6';g('.aq').style.color=Q>50?'#f06a1d':'#f4e9d6';
+    g('.ap').style.color=P>50?'#d9ae55':'#f06a1d';g('.aq').style.color=Q>50?'#d9ae55':'#f06a1d';
     setA(g('.ls'),{x:X(s+80)+18,y:Y(74)+40});setA(g('.ld'),{x:X(d+86)+16,y:Y(21.2)-12});
   }
   render();
@@ -547,7 +626,7 @@ function Chart(el){
   const pts=PRICE.map(([d,p])=>[X(d),Y(p)]),cum=[0];
   for(let i=1;i<pts.length;i++)cum[i]=cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
   const L=cum[cum.length-1],dp='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
-  const iAt=day=>PRICE.findIndex(r=>r[0]>=day),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const iAt=day=>PRICE.findIndex(r=>r[0]>=day),xp=X(PK[0]),yp=Y(PK[1]),xl=X(LO[0]),yl=Y(LO[1]);
   svg.innerHTML=`<defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="190" x2="1780"><stop offset="0" stop-color="#b98a35"/><stop offset=".45" stop-color="#fff0be"/><stop offset=".6" stop-color="#f06a1d"/><stop offset=".85" stop-color="#d9ae55"/><stop offset="1" stop-color="#fff0be"/></linearGradient>
    <linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9ae55" stop-opacity=".42"/><stop offset="1" stop-color="#d9ae55" stop-opacity="0"/></linearGradient>
    <clipPath id="ac"><rect x="0" y="0" width="0" height="1080"/></clipPath></defs>
@@ -557,12 +636,13 @@ function Chart(el){
    ${[[0,2023],[365,2024],[731,2025],[1096,2026]].map(([d,y])=>`<line class="tick" x1="${X(d)}" x2="${X(d)}" y1="930" y2="946"/><text class="yl" x="${X(d)+10}" y="976">${y}</text>`).join('')}
    <path d="${dp}L${pts[pts.length-1][0]},930L190,930Z" fill="url(#ag)" clip-path="url(#ac)"/>
    <path class="glow" d="${dp}"/><path class="ln" d="${dp}"/>
-   <g class="lab l0" transform="translate(${X(60)},640)"><text class="k">SPRING 2023</text><text class="b" y="46">under $3,000</text></g>
-   <g class="lab l1" transform="translate(${X(717)+46},128)"><text class="k">DECEMBER 2024 · RECORD HIGH</text><text class="b" y="48">about $12,900 per tonne</text><text class="s" y="88">more than 4 times higher</text></g>
-   <g class="lab l2" transform="translate(1790,262)" text-anchor="end"><text class="k">2025</text><text class="big" y="86">−48%</text><text class="s" y="126">the biggest yearly fall on record</text></g>
-   <g class="lab l3" transform="translate(${X(1153)},846)" text-anchor="middle"><text class="k">FEBRUARY 2026</text><text class="b" y="46">back below $3,000</text></g>
-   <g class="lab l4" transform="translate(1790,478)" text-anchor="end"><text class="k">AUTUMN 2026 · EL NIÑO FEARS</text><text class="b" y="48">about $5,500</text></g>
-   <circle class="dot d0" r="8" cx="${X(92)}" cy="${Y(2917)}" opacity="0"/><circle class="dot d1" r="10" cx="${pts[iAt(717)][0]}" cy="${pts[iAt(717)][1]}" opacity="0"/><circle class="dot d3" r="8" cx="${pts[iAt(1153)][0]}" cy="${pts[iAt(1153)][1]}" opacity="0"/>
+   <g class="lab l0" transform="translate(${X(60)},640)"><text class="k">${dstr(P0[0]).toUpperCase()}</text><text class="b" y="46">$${fmt(P0[1])}</text></g>
+   <g class="lab l1" transform="translate(${xp+46},100)"><text class="k">${FT.peakD.toUpperCase()} · RECORD HIGH</text><text class="b" y="48">${FT.peak} per tonne</text><text class="s" y="86">${(PK[1]/P0[1]).toFixed(1)} times the March 2023 price</text></g>
+   <g class="lab l2" transform="translate(1790,262)" text-anchor="end"><text class="k">CALENDAR YEAR 2025</text><text class="big" y="86">${FT.y25}</text><text class="s" y="126">from $${fmt(pAt(730)[1])} to $${fmt(pAt(1095)[1])}</text></g>
+   <g class="lab l3" transform="translate(${xl},846)" text-anchor="middle"><text class="k">${FT.lowD.toUpperCase()} · LOW</text><text class="b" y="46">${FT.low}</text></g>
+   <g class="lab l4" transform="translate(1790,478)" text-anchor="end"><text class="k">${FT.endD.toUpperCase()} · EL NIÑO FEARS</text><text class="b" y="48">${FT.end}</text></g>
+   <g class="lab l5"><path class="brk" d="M${xp},${yp+24}V${yl}H${xl-34}"/><path class="brkh" d="M${xl-14},${yl}l-22,-11v22Z"/><text class="big2" x="${xp+26}" y="${yl-62}">${FT.p2l}</text><text class="s" x="${xp+26}" y="${yl-22}">from peak to low</text></g>
+   <circle class="dot d0" r="8" cx="${X(P0[0])}" cy="${Y(P0[1])}" opacity="0"/><circle class="dot d1" r="10" cx="${xp}" cy="${yp}" opacity="0"/><circle class="dot d3" r="8" cx="${xl}" cy="${yl}" opacity="0"/>
    <g class="cart"><circle r="26" fill="#d9ae55" opacity=".35" style="filter:blur(8px)"/><circle r="11" fill="#fff6d8" stroke="#d9ae55" stroke-width="3"/></g>
   </g>`;
   const g=c=>svg.querySelector(c),ln=g('.ln'),gl=g('.glow'),cart=g('.cart'),clip=g('#ac rect'),cval=$('#cval',el),cdate=$('#cdate',el);
@@ -618,53 +698,53 @@ s2:{enter(el){
     .to($('#chunk',el),{x:80,rotation:8,duration:.4,ease:'power2.out'})
     .to($('#chunk',el),{y:1000,rotation:55,duration:1,ease:'power2.in'})
     .to(w,{v:90,duration:1,ease:'power2.out',onUpdate(){$('#wt',el).textContent=Math.round(w.v)}},'<-.3')
-    .to(p,{v:1.99,duration:1.7,ease:'power1.inOut',onUpdate(){$('#pr',el).textContent=p.v.toFixed(2)}},'>-.1')
-    .to($('#prw',el),{color:'#f06a1d',scale:1.1,transformOrigin:'0 50%',duration:.45,ease:'back.out(3)'},'>-.15');
+    .to($('#wtw',el),{color:'#f06a1d',duration:.4},'>-.3')
+    .to(p,{v:1.99,duration:1.2,ease:'power1.inOut',onUpdate(){$('#pr',el).textContent=p.v.toFixed(2)}},'>-.2')
+    .to($('#prw',el),{color:'#f8e3a6',duration:.4},'>-.2');
+   show(t,$('#pg',el),'>-.1',{x:60,y:0});
    return t},
   el=>gsap.timeline().fromTo($('#stamp',el),{autoAlpha:0,scale:3.2,rotation:-18},{autoAlpha:1,scale:1,rotation:-6,duration:.38,ease:'power4.in'})
         .fromTo($('#stage'),{x:0},{x:10,duration:.04,repeat:5,yoyo:true,clearProps:'x'}),
   el=>{const q=$('#q2',el),t=gsap.timeline();t.set(q,{autoAlpha:1}).from(chars(q),{yPercent:80,autoAlpha:0,rotation:6,duration:.8,ease:'power3.out',stagger:.02});return t}
  ]},
 
+kf:{enter(el){const t=head(gsap.timeline(),el);show(t,$$('.kt',el),.4,{y:60,stagger:.12});rise(t,$('#kfs',el),1,{y:20});return t},steps:[]},
+
 s3:{enter(el){
   const c=el._c=Chart(el),t=gsap.timeline();
   buildMap($('#map',el));
-  t.from($('#cnt',el),{autoAlpha:0,y:-30,duration:.8,ease:'power3.out'},0)
-   .to(c.st,{len:c.stop.peak,duration:6,ease:'power1.inOut',onUpdate:c.render},.4)
-   .to([c.g('.l0'),c.g('.d0')],{opacity:1,duration:.5},1.3)
-   .add(()=>{c.st.fix='$12,900';c.render()})
-   .fromTo($('#cval',el),{scale:1},{scale:1.14,duration:.5,ease:'back.out(4)'})
+  t.from($('#cnt',el),{autoAlpha:0,y:-30,duration:.6,ease:'power3.out'},0)
+   .to(c.st,{len:c.stop.peak,duration:5,ease:'power1.inOut',onUpdate:c.render},.3)
+   .to([c.g('.l0'),c.g('.d0')],{opacity:1,duration:.5},1.1)
+   .add(()=>{c.st.fix=FT.peak;c.render()})
+   .fromTo($('#cval',el),{scale:1},{scale:1.1,duration:.5,ease:'back.out(4)'})
    .to([c.g('.l1'),c.g('.d1')],{opacity:1,duration:.6},'<');
   return t},
  steps:[
   el=>{const c=el._c,t=gsap.timeline();c.st.fix='';
    t.to($('#cval',el),{scale:1,duration:.4},0)
-    .to(c.st,{len:c.stop.low,duration:4.2,ease:'power1.inOut',onUpdate:c.render},.3)
-    .to(c.g('.l2'),{opacity:1,duration:.6},2.9)
-    .add(()=>{c.st.fix='< $3,000';c.render()})
-    .to([c.g('.l3'),c.g('.d3')],{opacity:1,duration:.6});
+    .to(c.st,{len:c.stop.low,duration:3.4,ease:'power1.inOut',onUpdate:c.render},.2)
+    .to(c.g('.l2'),{opacity:1,duration:.6},2.3)
+    .add(()=>{c.st.fix=FT.low;c.render()})
+    .to([c.g('.l3'),c.g('.d3'),c.g('.l5')],{opacity:1,duration:.6});
    return t},
   el=>{const c=el._c,t=gsap.timeline();c.st.fix='';
-   t.to(c.st,{len:c.stop.end,duration:2.8,ease:'power1.inOut',onUpdate:c.render})
-    .add(()=>{c.st.fix='$5,500';c.render()})
+   t.to(c.st,{len:c.stop.end,duration:2.2,ease:'power1.inOut',onUpdate:c.render})
+    .add(()=>{c.st.fix=FT.end;c.render()})
     .to(c.g('.l4'),{opacity:1,duration:.6});
    return t},
-  el=>{const t=gsap.timeline(),n={v:0},m=$('#map',el);
-   t.to($('#chartScene',el),{scale:1.35,autoAlpha:0,duration:.9,ease:'power2.in'})
-    .fromTo($('#mapScene',el),{autoAlpha:0,scale:.85},{autoAlpha:1,scale:1,duration:1,ease:'power3.out'},'-=.2')
-    .from($$('.land path',m),{opacity:0,duration:.8,stagger:.02},'<')
-    .from($$('.c',m),{opacity:0,scale:.6,transformOrigin:'50% 50%',duration:.9,ease:'back.out(2)',stagger:.2},'<.5')
+  el=>{const t=gsap.timeline(),n={v:0},m=$('#map',el),S=$('#mapScene',el);
+   t.to($('#chartScene',el),{scale:1.2,autoAlpha:0,duration:.6,ease:'power2.in'})
+    .fromTo(S,{autoAlpha:0,scale:.9},{autoAlpha:1,scale:1,duration:.8,ease:'power3.out'},'-=.15')
+    .from($$('.land path',m),{opacity:0,duration:.6,stagger:.015},'<')
+    .from($$('.c',m),{opacity:0,scale:.6,transformOrigin:'50% 50%',duration:.8,ease:'back.out(2)',stagger:.2},'<.3')
     .from($$('.glow',m),{opacity:0,duration:.8},'<')
-    .to(n,{v:60,duration:1.6,ease:'power2.out',onUpdate(){$('#m60n',el).textContent=Math.round(n.v)}},'<-.2')
-    .from($('#m60',el),{autoAlpha:0,x:-80,duration:.9,ease:'power3.out'},'<')
-    .from($('#mtx',el),{autoAlpha:0,y:30,duration:.8},'<.5')
-    .from($('.mlab',m),{opacity:0,duration:.6},'<.2');
+    .to(n,{v:N.sh0,duration:1.2,ease:'power2.out',onUpdate(){$('#m60n',el).textContent=Math.round(n.v)}},'<-.2')
+    .from([$('.kick',S),$('#m60',el),$('#mtx',el)],{autoAlpha:0,x:-60,duration:.7,ease:'power3.out',stagger:.12},'<')
+    .from($('.mlab',m),{opacity:0,duration:.5},'<.3')
+    .from([$('#mhk',el),...$$('.hv',el),$('#mso',el)],{autoAlpha:0,x:-60,duration:.7,ease:'power3.out',stagger:.22},'>-.3');
    gsap.to($$('.glow',m),{opacity:.25,duration:1.1,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.6});
    gsap.fromTo($$('.ring',m),{attr:{r:8},opacity:.9},{attr:{r:90},opacity:0,duration:2.2,repeat:-1,ease:'power1.out',stagger:{each:.55,repeat:-1},delay:1.6});
-   return t},
-  el=>{const t=gsap.timeline();
-   t.to($('#m60',el),{scale:.78,y:-50,transformOrigin:'0 0',duration:.7,ease:'power3.inOut'},0).to($('#mtx',el),{y:-120,scale:.9,transformOrigin:'0 0',duration:.7,ease:'power3.inOut'},0);
-   show(t,$$('.hv',el),.3,{x:-60,y:0,stagger:.25});
    return t}
  ]},
 
@@ -678,15 +758,14 @@ s5:{enter(el){
   const sd=el._sd=SD($('#sd5',el)),t=head(gsap.timeline(),el);
   rise(t,$('.tr.th',el),.6,{y:20});sd.intro(t);rise(t,$('#cap5',el),'<',{y:20});
   return t},
- steps:[['s',-24,'The boom: supply moves left',0],['d',-24,'The crash: demand moves left',0],['s',24,'The crash: supply moves right',0],['s',-24,'The rebound: expected supply moves left',1]].map(([k,v,cap,exp],i)=>el=>{
+ steps:[[[0],{s:-24},'The boom: supply moves left',0],[[1,2],{d:-24,s:24},'The crash: demand left, then supply right',0],[[3],{s:-24},'The rebound: expected supply moves left',1]].map(([ix,v,cap,exp])=>el=>{
    const sd=el._sd,t=gsap.timeline(),rows=$$('.tr:not(.th)',el),cp=$('#cap5',el);
    t.to(sd.st,{s:0,d:0,duration:.45,ease:'power2.inOut',onUpdate:sd.render})
-    .add(()=>{sd.g('.cs').classList.toggle('exp',!!exp);cp.textContent=cap;rows.forEach((r,j)=>r.classList.toggle('act',j===i))})
-    .to(rows.filter((r,j)=>j<i),{opacity:.62,duration:.4},0)
-    .fromTo(rows[i],{autoAlpha:0,x:-60},{autoAlpha:1,x:0,duration:.7,ease:'power3.out'},0)
-    .fromTo(cp,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.5},.5)
-    .add(sd.to({[k]:v},1.7),.5)
-    .from($$('i.ar',rows[i]).slice(1),{scale:0,duration:.5,ease:'back.out(3)',stagger:.2},1.5);
+    .add(()=>{sd.g('.cs').classList.toggle('exp',!!exp);cp.textContent=cap;rows.forEach((r,j)=>r.classList.toggle('act',ix.includes(j)))})
+    .to(rows.filter((r,j)=>j<ix[0]),{opacity:.62,duration:.4},0)
+    .fromTo(ix.map(j=>rows[j]),{autoAlpha:0,x:-60},{autoAlpha:1,x:0,duration:.7,ease:'power3.out',stagger:1.3},0)
+    .fromTo(cp,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.5},.5);
+   Object.keys(v).forEach((k,n)=>{t.add(sd.to({[k]:v[k]},1.3),.5+n*1.3);t.from($$('i.ar',rows[ix[n]]).slice(1),{scale:0,duration:.5,ease:'back.out(3)',stagger:.2},1.4+n*1.3)});
    return t})},
 
 s6:{enter(el){
@@ -726,15 +805,17 @@ s6:{enter(el){
    return t}]},
 
 s7:{enter(el){
-  const t=gsap.timeline();rise(t,$('.kick',el),.1,{y:20});
+  const t=gsap.timeline();rise(t,[$('.kick',el),$('#ill7',el)],.1,{y:20});
   t.from($('.bg',el),{scale:1.1,x:40,duration:3,ease:'power2.out'},0)
-   .from($$('#fm .f',el),{yPercent:60,autoAlpha:0,rotation:8,duration:.8,ease:'back.out(1.6)',stagger:.09},.3)
-   .from($('#fl',el),{autoAlpha:0,y:20,duration:.7},'>-.2');
+   .from($$('#fm .f',el),{yPercent:60,autoAlpha:0,rotation:8,duration:.7,ease:'back.out(1.6)',stagger:.07},.2)
+   .from($('#fl',el),{autoAlpha:0,y:20,duration:.6},'>-.3');
+  rise(t,$$('.mc',el)[0],.9,{y:80});
   return t},
+ mc(t,c,at){show(t,c,at,{y:80});return t.from($$('.mb i,.mb u',c),{scaleY:0,transformOrigin:'50% 100%',duration:.7,ease:'power3.out',stagger:.1},at+.2)},
  steps:[
-  el=>{const t=gsap.timeline();t.to($('#fC',el),{color:'#f06a1d',scale:1.3,duration:.5,ease:'back.out(3)'}).to($('#fC',el),{scale:1.12,duration:.4});show(t,$('#fn',el),.3,{x:-40,y:0});return t},
-  el=>{const t=gsap.timeline();t.to($('#fP',el),{color:'#f8e3a6',scale:1.2,duration:.5,ease:'back.out(3)'},0);show(t,$$('.card',el)[0],.1,{y:80});return t},
-  el=>{const t=gsap.timeline();t.to($('#fP',el),{scale:1,color:'#f4e9d6',duration:.4},0).to($('#fC',el),{scale:1.25,duration:.5,ease:'back.out(3)'},0);show(t,$$('.card',el)[1],.1,{y:80});return t}
+  el=>{const t=gsap.timeline();t.to($('#fC',el),{color:'#f06a1d',scale:1.3,duration:.5,ease:'back.out(3)'}).to($('#fC',el),{scale:1.12,duration:.4});show(t,$('#fn',el),.3,{x:-40,y:0});return defs.s7.mc(t,$$('.mc',el)[1],.5)},
+  el=>{const t=gsap.timeline();t.to($('#fP',el),{color:'#f8e3a6',scale:1.2,duration:.5,ease:'back.out(3)'},0);return defs.s7.mc(t,$$('.mc',el)[2],.1)},
+  el=>{const t=gsap.timeline();t.to($('#fP',el),{scale:1,color:'#f4e9d6',duration:.4},0).to($('#fC',el),{scale:1.25,duration:.5,ease:'back.out(3)'},0);return defs.s7.mc(t,$$('.mc',el)[3],.1)}
  ]},
 
 s8:{enter(el){
@@ -753,17 +834,17 @@ s9:{enter(el){
   t.from($$('.cell',el),{autoAlpha:0,y:80,rotationX:-50,duration:.8,ease:'back.out(1.5)',stagger:.1},.5);
   rise(t,$$('.hd',el),.7,{y:20,stagger:.08});rise(t,[$('#ill',el),$('#leg9',el)],1.1,{y:0});
   return t},
- steps:[[[0]],[[1,2]],[[3]],[[]]].map(([ix],i)=>el=>{
+ steps:[[[0]],[[1,2]],[[3]]].map(([ix],i)=>el=>{
    const t=gsap.timeline(),cells=$$('.cell',el),cms=$$('.cm',el);
    if(ix.length)t.to(ix.map(j=>cells[j]),{rotationY:180,duration:1,ease:'power3.inOut',stagger:.3},0);
    if(i)t.to(cms[i-1],{autoAlpha:0,y:-30,duration:.35},0);
    show(t,cms[i],.45,{x:40,y:0});
-   if(i===3){const b=$('.b',cells[3]);
-     t.to(cells.slice(0,3).map(c=>$('.b',c)),{opacity:.45,duration:.6},.2)
-      .to(b,{borderColor:'#f8e3a6',boxShadow:'0 0 0 5px #d9ae55, 0 0 90px 14px rgba(217,174,85,.75)',background:'#3a2410',duration:.8},.9)
-      .to(cells[3],{scale:1.1,duration:.6,ease:'back.out(3)'},.9)
-      .fromTo($('#stage'),{x:0},{x:8,duration:.04,repeat:5,yoyo:true,clearProps:'x'},.95);
-     show(t,$('#nash',el),1.4,{y:40});t.to($('#leg9',el),{autoAlpha:0,duration:.3},1.2);
+   if(i===2){const b=$('.b',cells[3]);
+     t.to(cells.slice(0,3).map(c=>$('.b',c)),{opacity:.7,duration:.6},.2)
+      .to(b,{borderColor:'#f8e3a6',boxShadow:'0 0 0 5px #d9ae55, 0 0 90px 14px rgba(217,174,85,.75)',background:'#3a2410',duration:.8},1.1)
+      .to(cells[3],{scale:1.1,duration:.6,ease:'back.out(3)'},1.1)
+      .fromTo($('#stage'),{x:0},{x:8,duration:.04,repeat:5,yoyo:true,clearProps:'x'},1.15);
+     show(t,$('#nash',el),1.5,{y:40});t.to($('#leg9',el),{autoAlpha:0,duration:.3},1.3);
      gsap.to(b,{boxShadow:'0 0 0 5px #d9ae55, 0 0 40px 4px rgba(217,174,85,.45)',duration:1.2,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.9})}
    return t})},
 
@@ -776,11 +857,10 @@ s10:{enter(el){
    .from($('.par',el),{autoAlpha:0,x:120,rotation:20,duration:1.4,ease:'power3.out'},.6);
   gsap.to($('.par',el),{y:-22,rotation:-4,duration:6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2});
   return t},
- steps:[0,1,2,3].map(i=>el=>{
-   const t=gsap.timeline(),sg=$$('#th10 .seg',el),cs=$$('#th10 circle',el);
-   t.set(sg[i],{visibility:'inherit'}).add(draw(sg[i],.8)).to(cs[i],{fill:'#f8e3a6',attr:{r:17},duration:.4,ease:'back.out(3)'},'>-.1');
-   show(t,$$('.nd',el)[i],.5,{y:30});
-   if(i===3){t.set(sg[4],{visibility:'inherit'}).add(draw(sg[4],.7),1.1);show(t,$('#held10',el),1.5,{y:40})}
+ steps:[[0,1],[2],[3]].map(ix=>el=>{
+   const t=gsap.timeline(),sg=$$('#th10 .seg',el),cs=$$('#th10 circle',el),nd=$$('.nd',el);
+   ix.forEach((i,n)=>{const at=n*.8;t.set(sg[i],{visibility:'inherit'},at).add(draw(sg[i],.7),at).to(cs[i],{fill:'#f8e3a6',attr:{r:17},duration:.4,ease:'back.out(3)'},at+.6);show(t,nd[i],at+.4,{y:30})});
+   if(ix[0]===3){t.set(sg[4],{visibility:'inherit'},1).add(draw(sg[4],.7),1);show(t,$('#held10',el),1.3,{y:40})}
    return t})},
 
 s11:{enter(el){
@@ -791,18 +871,17 @@ s11:{enter(el){
  steps:[
   el=>{const t=gsap.timeline(),f=$$('#gdp .f',el);
    t.to(f.slice(0,8),{opacity:.38,duration:.6},0).to($('#nx',el),{color:'#f8e3a6',scale:1.3,transformOrigin:'0 60%',textShadow:'0 0 60px rgba(217,174,85,.9)',duration:.7,ease:'back.out(3)'},0);
-   show(t,$$('.bl',el)[0],.4,{x:-50,y:0});return t},
+   return show(t,$$('.mt',el).slice(0,2),.3,{y:70,stagger:.25})},
   el=>{const t=gsap.timeline(),f=$$('#gdp .f',el);
    t.to([f[2],f[6]],{opacity:1,color:'#f8e3a6',textShadow:'0 0 60px rgba(217,174,85,.9)',duration:.6},0);
-   show(t,$$('.bl',el)[1],.2,{x:-50,y:0});return t}
+   show(t,$$('.mt',el)[2],.2,{y:70});return show(t,$('#so11',el),.8,{x:-50,y:0})}
  ]},
 
 s12:{enter(el){return show(head(gsap.timeline(),el),$$('.fc',el),.6,{y:70,stagger:.2})},
  pn(t,p,at){return t.fromTo(p,{autoAlpha:0,clipPath:'inset(100% 0% 0% 0%)',y:60},{autoAlpha:1,clipPath:'inset(0% 0% 0% 0%)',y:0,duration:1,ease:'power3.out'},at)
    .from($('.pbg',p),{scale:1.4,duration:1.8,ease:'power2.out'},'<').from([$('.pnum',p),$('h3',p),$('p',p)],{autoAlpha:0,y:40,duration:.7,ease:'power3.out',stagger:.12},'<.35')},
  steps:[
-  el=>show(gsap.timeline(),$$('.ln12',el)[0],0,{x:-50,y:0}),
-  el=>show(gsap.timeline(),$$('.ln12',el)[1],0,{x:-50,y:0}),
+  el=>show(gsap.timeline(),$$('.ln12',el),0,{x:-50,y:0}),
   el=>{const t=gsap.timeline(),B=$('#les12',el);
    t.to($('#fut12',el),{scale:1.15,autoAlpha:0,duration:.7,ease:'power2.in'},0).set(B,{autoAlpha:1},.7);
    head(t,B,.7);$$('.pn',B).forEach((p,i)=>defs.s12.pn(t,p,1.1+i*.25));
@@ -835,40 +914,44 @@ s13:{enter(el){
 
 /* ================= engine ================= */
 const slides=$$('.slide'),html=slides.map(s=>s.innerHTML),stage=$('#stage');
-let cur=-1,step=0,ctx=null,tl=null,busy=false,running=false,t0=0,p0=0;
+let cur=-1,step=0,ctx=null,tl=null,trTl=null,busy=false,running=false,fast=false,hrep=true,t0=0,p0=0;
 function mount(i){ctx&&ctx.kill();slides[i].innerHTML=html[i];ctx=gsap.context(()=>{},slides[i]);step=0;tl=null}
 function run(fn){ctx.add(()=>{tl=fn(slides[cur])||null})}
 function hud(){
-  const el=slides[cur],p=+el.dataset.part;
+  const el=slides[cur],p=+el.dataset.part,n=slides.length,h='#'+(cur+1);
   $('#tag b').textContent=who(p);$('#tag span').textContent=`Part ${p} · ${PARTS[p-1]}`;
-  $('#cnt2').textContent=String(cur+1).padStart(2,'0')+' / '+slides.length;$('#prog').style.width=((cur+1)/slides.length*100)+'%';
-  history.replaceState(null,'','#'+(cur+1));pvUpdate();
+  $('#cnt2').textContent=String(cur+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');$('#prog').style.width=((cur+1)/n*100)+'%';
+  if(location.hash!==h)history[hrep?'replaceState':'pushState'](null,'',h);hrep=false;pvUpdate();
 }
 const clean=(...e)=>gsap.set(e.filter(Boolean),{clearProps:'transform,clipPath,opacity'});
+/* every transition is shorter than 1 second */
 const T={
   none(f,to,start,done){to.classList.add('on');start(0);done()},
-  wipe(f,to,start,done){to.classList.add('on','top');start(.5);const th=$('#thread');
-    gsap.timeline({onComplete(){clean(f,to);gsap.set(th,{opacity:0});done()}})
-     .fromTo(to,{clipPath:'inset(0% 0% 0% 100%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1,ease:'power3.inOut'},0)
-     .fromTo(th,{x:1920,opacity:1},{x:-10,duration:1,ease:'power3.inOut'},0).to(f,{x:-220,duration:1,ease:'power3.inOut'},0)},
-  iris(f,to,start,done){to.classList.add('on','top');start(.45);
-    gsap.timeline({onComplete(){clean(f,to);done()}})
-     .fromTo(to,{clipPath:'circle(0% at 50% 55%)'},{clipPath:'circle(80% at 50% 55%)',duration:1.1,ease:'power2.inOut'},0).to(f,{scale:1.15,duration:1.1,ease:'power2.in'},0)},
-  zoom(f,to,start,done){to.classList.add('on','top');start(.4);
-    gsap.timeline({onComplete(){clean(f,to);done()}})
-     .to(f,{scale:1.35,opacity:0,duration:.8,ease:'power2.in'},0).fromTo(to,{scale:.8,opacity:0},{scale:1,opacity:1,duration:.9,ease:'power3.out'},.25)},
+  wipe(f,to,start,done){to.classList.add('on','top');start(.2);const th=$('#thread');
+    return gsap.timeline({onComplete(){clean(f,to);gsap.set(th,{opacity:0});done()}})
+     .fromTo(to,{clipPath:'inset(0% 0% 0% 100%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.8,ease:'power3.inOut'},0)
+     .fromTo(th,{x:1920,opacity:1},{x:-10,duration:.8,ease:'power3.inOut'},0).to(f,{x:-220,duration:.8,ease:'power3.inOut'},0)},
+  iris(f,to,start,done){to.classList.add('on','top');start(.2);
+    return gsap.timeline({onComplete(){clean(f,to);done()}})
+     .fromTo(to,{clipPath:'circle(0% at 50% 55%)'},{clipPath:'circle(80% at 50% 55%)',duration:.9,ease:'power2.inOut'},0).to(f,{scale:1.15,duration:.9,ease:'power2.in'},0)},
+  zoom(f,to,start,done){to.classList.add('on','top');start(.2);
+    return gsap.timeline({onComplete(){clean(f,to);done()}})
+     .to(f,{scale:1.35,opacity:0,duration:.6,ease:'power2.in'},0).fromTo(to,{scale:.8,opacity:0},{scale:1,opacity:1,duration:.7,ease:'power3.out'},.15)},
   back(f,to,start,done){to.classList.add('on','top');start(0);
-    gsap.timeline({onComplete(){clean(f,to);done()}}).fromTo(to,{opacity:0,scale:1.08},{opacity:1,scale:1,duration:.45,ease:'power2.out'})},
+    return gsap.timeline({onComplete(){clean(f,to);done()}}).fromTo(to,{opacity:0,scale:1.08},{opacity:1,scale:1,duration:.45,ease:'power2.out'})},
   melt(f,to,start,done){const m=$('#melt'),sv=$('svg',m),it=$$('.inter>*',m),p=+to.dataset.part;
     it[0].textContent='Part '+p;it[1].textContent=PARTS[p-1];it[2].textContent=who(p);
-    gsap.timeline({onComplete(){gsap.set(m,{autoAlpha:0});done()}})
-     .set(m,{autoAlpha:1}).set(it,{autoAlpha:0}).fromTo(sv,{y:-1740},{y:-310,duration:1.05,ease:'power2.in'})
-     .add(()=>{f.classList.remove('on');to.classList.add('on');start(2.15)})
-     .fromTo(it,{autoAlpha:0,y:50},{autoAlpha:1,y:0,stagger:.12,duration:.55,ease:'power3.out'})
-     .to(it,{autoAlpha:0,y:-40,duration:.35,stagger:.05},'+=.95').to(sv,{y:1120,duration:1.15,ease:'power2.inOut'},'-=.15')}
+    return gsap.timeline({onComplete(){gsap.set(m,{autoAlpha:0});done()}})
+     .set(m,{autoAlpha:1}).set(it,{autoAlpha:0})
+     .fromTo(sv,{y:-1740},{y:-332,duration:.34,ease:'power1.in'})
+     .add(()=>{f.classList.remove('on');to.classList.add('on');start(.3)})
+     .to(it,{autoAlpha:1,duration:.1},'-=.1')
+     .to(it,{autoAlpha:0,duration:.1},'+=.24')
+     .to(sv,{y:1120,duration:.34,ease:'power1.in'},'<')}
 };
 function go(i,{finish=false,steps=-1,trans}={}){
   if(busy||i<0||i>=slides.length||i===cur)return;
+  if(fast){finish=true;trans='none'}
   const f=slides[cur],to=slides[i],prev=cur;busy=true;
   const type=trans||(prev<0?'none':i<prev?'back':to.dataset.part!==f.dataset.part?'melt':(to.dataset.trans||'wipe'));
   const start=delay=>{
@@ -876,26 +959,42 @@ function go(i,{finish=false,steps=-1,trans}={}){
     cur=i;mount(i);const d=defs[to.id];run(d.enter.bind(d));
     if(finish||steps>=0){tl&&tl.progress(1);d.steps.slice(0,finish?99:steps).forEach(fn=>{run(fn);tl&&tl.progress(1);step++})}
     else if(delay&&tl){const t=tl;t.pause();gsap.delayedCall(delay,()=>{if(tl===t)t.play()})}
+    if(type==='melt')gsap.fromTo('#tag',{scale:1.35},{scale:1,duration:.6,delay:2,ease:'power3.inOut',overwrite:true}); // new presenter: name tag starts large
     hud()};
-  T[type](f,to,start,()=>{if(f&&f!==to)f.classList.remove('on');slides.forEach(s=>s.classList.remove('top'));busy=false});
+  trTl=T[type](f,to,start,()=>{if(f&&f!==to)f.classList.remove('on');slides.forEach(s=>s.classList.remove('top'));busy=false})||null;
 }
 function next(){
   if(busy||cur<0)return;if(!running){running=true;t0=p0=Date.now()}
+  if(fast){go(cur+1);return}
   if(tl&&tl.isActive()){tl.progress(1);return}
   const d=defs[slides[cur].id];
   if(step<d.steps.length){run(d.steps[step]);step++;pvUpdate()}else go(cur+1);
 }
 function prev(){
   if(busy||cur<0)return;
+  if(fast){go(cur-1);return}
   if(step>0){const d=defs[slides[cur].id];mount(cur);run(d.enter.bind(d));tl&&tl.progress(1);pvUpdate()}else go(cur-1,{finish:true});
 }
+/* fast mode (F): every slide opens in its final state, one key press per slide */
+function setFast(v){
+  fast=v;$('#fastb').style.display=v?'block':'none';
+  if(v&&cur>=0){if(busy&&trTl)trTl.progress(1);const d=defs[slides[cur].id];tl&&tl.progress(1);while(step<d.steps.length){run(d.steps[step]);tl&&tl.progress(1);step++}}
+  pvUpdate();
+}
+/* #N in the address bar: jump to slide N in its final state. Back and forward work. */
+function fromHash(){
+  const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/);if(!m)return;
+  const i=Math.min(slides.length,Math.max(1,+m[1]))-1;if(i===cur)return;
+  if(busy&&trTl)trTl.progress(1);hrep=true;go(i,m[2]?{steps:+m[2],trans:'none'}:{finish:true,trans:'none'});
+}
+addEventListener('hashchange',fromHash);
 function fullscreen(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 function onKey(e){
   if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
   if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
   else if(k==='Home')go(0,{trans:'back'});else if(k==='End')go(slides.length-1,{trans:'back'});
-  else if(k==='p'||k==='P')pvToggle();else if(k==='f'||k==='F')fullscreen();
+  else if(k==='p'||k==='P')pvToggle();else if(k==='f'||k==='F')setFast(!fast);else if(k==='m'||k==='M')fullscreen();
   else if(k==='r'||k==='R'){running=false;pvUpdate()}
 }
 addEventListener('keydown',onKey);
@@ -918,7 +1017,7 @@ const PV=`<style>#pv{height:100%;box-sizing:border-box;display:grid;grid-templat
 <div class="side"><div><h1>This presenter · 3:00 budget</h1><div id="pv-pt">3:00</div></div><div><h1>Total</h1><div id="pv-tt">0:00 / 15:00</div></div>
 <div><h1>Clicks on this slide</h1><div id="pv-step"></div></div><div><h1>Next</h1><div id="pv-next"></div></div>
 <div class="btns"><button id="pv-prev">Back</button><button id="pv-nextb">Next</button><button id="pv-reset">Reset timer</button></div>
-<div class="keys">Arrows or Space: next / back · P: presenter view · F: fullscreen · R: reset timer. The timer starts on your first click.</div></div></div>`;
+<div class="keys">Arrows or Space: next / back · P: presenter view · F: fast mode (final state of each slide) · M: fullscreen · R: reset timer. The timer starts on your first click.</div></div></div>`;
 function pvToggle(){
   if(pvDoc){if(pvWin){const w=pvWin;pvWin=pvDoc=null;w.close()}else{$('#pvov').remove();pvDoc=null}return}
   let w=null;try{w=window.open('','cocoa_presenter','width=1180,height=720')}catch(e){}
@@ -931,7 +1030,7 @@ function pvToggle(){
 function pvUpdate(){
   if(!pvDoc||cur<0)return;const id=x=>pvDoc.getElementById(x),el=slides[cur],p=+el.dataset.part,d=defs[el.id];
   id('pv-n').textContent=`Slide ${cur+1} of ${slides.length}`;id('pv-title').textContent=TITLES[cur];id('pv-who').textContent=`${who(p)} · Part ${p} · ${PARTS[p-1]}`;
-  id('pv-notes').innerHTML=NOTES[el.id].replace(/\[CLICK\]/g,'<b>CLICK</b>');id('pv-step').textContent=d.steps.length?`${step} of ${d.steps.length} done`:'No clicks. Next goes to the next slide.';
+  id('pv-notes').innerHTML=NOTES[el.id].replace(/\[CLICK\]/g,'<b>CLICK</b>');id('pv-step').textContent=fast?'Fast mode: one press per slide.':d.steps.length?`Click ${step} of ${d.steps.length} done`:'No clicks. Next goes to the next slide.';
   const nx=slides[cur+1];id('pv-next').textContent=step<d.steps.length?'Next click: more on this slide':nx?`${TITLES[cur+1]} (${who(+nx.dataset.part)})`:'End of the deck';pvTick();
 }
 function pvTick(){
@@ -952,10 +1051,9 @@ setInterval(pvTick,250);
 /* ---------- start ---------- */
 ['melt','pods','farm','bar','players','port','beans'].forEach(n=>{new Image().src=`assets/img/${n}.jpg`});
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{
-  const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/),i=m?Math.min(slides.length,Math.max(1,+m[1]))-1:0;
-  go(i,m&&m[2]?{steps:+m[2]}:{});
+  if(/^#\d/.test(location.hash))fromHash();else go(0);
 });
-window.deck={go,next,prev,get cur(){return cur},get step(){return step}};
+window.deck={go,next,prev,setFast,defs,get cur(){return cur},get step(){return step},get tl(){return tl},get tr(){return trTl},get fast(){return fast}};
 </script>
 </body>
 </html>
