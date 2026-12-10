@@ -138,13 +138,8 @@ h2{font-weight:400}
 .res{font-family:Fraunces;font-size:96px;font-weight:500;white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.9)}
 
 /* s5 */
-.tbl{left:120px;top:322px;width:1690px}
-.tr{display:grid;grid-template-columns:440px 250px 250px 140px 160px 1fr;align-items:center;min-height:116px;border-top:1.5px solid rgba(217,174,85,.3);padding-left:18px;font-size:30px;line-height:1.25}
-.tr.th{min-height:44px;border:0;font-weight:600;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.tr:not(.th)>div:first-child{font:500 34px/1.12 Fraunces;padding-right:20px}
-.tr small,.kv small{display:block;font:600 20px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.tr:not(.th)>div:last-child{font-size:24px;line-height:1.28;padding-right:10px}
-/* key and value table, data box, small diagrams (supply and demand slides) */
+.kv small{display:block;font:600 20px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+
 .kv{left:134px;top:330px;width:860px}
 .kv>div{display:grid;grid-template-columns:210px 1fr;align-items:center;min-height:84px;border-top:1.5px solid rgba(217,174,85,.3);font-size:36px;padding:10px 0}
 .kv>div>b{font:600 22px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
@@ -154,16 +149,20 @@ h2{font-weight:400}
 .dbx>div:first-child{border:0}
 .dbx b{font-weight:600}
 .imp{font-size:30px;white-space:nowrap}.imp b{font-weight:600}
-.blk{top:622px;width:850px;height:380px}
-.blk .kick{font-size:22px}
-.blk>svg{position:absolute;left:0;top:44px;width:392px;height:330px}
-.blk .dbx{position:absolute;left:410px;top:50px;width:440px;font-size:28px}
+.blk{top:330px;width:840px;height:620px}
+.blk .kick{font-size:24px}
+.blk h3{font:500 44px/1.1 Fraunces;letter-spacing:-.01em;margin-top:8px;white-space:nowrap}
+.blk .why{position:absolute;left:0;right:10px;top:474px;padding-top:16px;border-top:1.5px solid rgba(217,174,85,.3);font-size:30px;line-height:1.28}
+.blk .why b{display:block;font:600 20px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+#div5{left:974px;top:336px;width:1.5px;height:590px;background:rgba(217,174,85,.3)}
+.blk>svg{position:absolute;left:0;top:108px;width:400px;height:336px}
+.blk .dbx{position:absolute;left:400px;top:118px;width:440px;font-size:28px}
 .blk .dbx>div{grid-template-columns:128px 1fr;white-space:normal}
-.blk .imp{position:absolute;left:414px;top:312px}
+.blk .imp{position:absolute;left:404px;top:384px}
 .sd .tl{fill:rgba(244,233,214,.85);font:500 34px 'DM Sans'}
 .sd .c0{opacity:0}
+.sd .as{color:var(--gold)}.sd .ad{color:var(--cream)}
 .sd.sm .axl{font-size:50px}.sd.sm .tl{font-size:44px}.sd.sm .cl{font-size:64px}.sd.sm .cv{stroke-width:10}
-.tr.act{background:linear-gradient(90deg,rgba(217,174,85,.2),transparent)}
 
 /* s6 */
 .col{width:440px;top:344px}
@@ -361,28 +360,28 @@ h2{font-weight:400}
   <div class="abs kick" style="left:134px;top:84px">Supply and demand · 2025 to 2026</div>
   <h2 class="abs serif" style="left:126px;top:128px;font-size:104px;white-space:nowrap">Crash and rebound: <span class="it gold">the curves move back.</span></h2>
   <div class="abs serif it tk h">More cocoa: the price falls. El Niño fears: it rises again.</div>
-  <div class="abs tbl">
-    <div class="tr th"><div>Event</div><div>Curve</div><div>Direction</div><div>Price</div><div>Quantity</div><div>Why</div></div>
-    <div class="tr h"><div><small>Crash · 2025</small>Harvest recovers and buyers cut back</div><div>Both</div><div><span class="gold">Supply right</span> <i class="ar right"></i><br>Demand left <i class="ar left"></i></div><div>Lower <i class="ar down"></i></div><div>Unclear</div><div>More cocoa is grown again, and chocolate makers buy less after record prices.</div></div>
-    <div class="tr h"><div><small>Rebound · 2026</small>El Niño threatens the next harvest</div><div><span class="gold">Supply</span> (expected)</div><div>Left <i class="ar left"></i></div><div>Higher <i class="ar up"></i></div><div>Lower <i class="ar down"></i></div><div>Fear of a drier season: buyers expect less cocoa and pay more today.</div></div>
-  </div>
-  <div class="abs blk h" id="b5a" style="left:120px">
-    <div class="kick">Crash · 2025</div><svg class="sd sm"></svg>
-    <div class="dbx">
+  <div class="abs blk" id="b5a" style="left:120px">
+    <div class="kick">Crash · 2025</div><h3 class="serif">Harvest recovers and buyers cut back</h3>
+    <svg class="sd sm h"></svg>
+    <div class="dbx h">
       <div><b class="gold">Supply</b><span>Production +8.5%</span></div>
       <div><b>Demand</b><span>Grindings −3.3%</span></div>
       <div><b>Price</b><span>$10,710 <i class="ar right"></i> $3,241</span></div>
     </div>
-    <div class="imp">Impact for buyers: <b class="gold">Positive</b></div>
+    <div class="imp h">Impact for buyers: <b class="gold">Positive</b></div>
+    <p class="why h"><b>Why</b>More cocoa is grown again, and chocolate makers buy less after record prices.</p>
   </div>
-  <div class="abs blk h" id="b5b" style="left:990px">
-    <div class="kick">Rebound · 2026</div><svg class="sd sm"></svg>
-    <div class="dbx">
+  <div class="abs" id="div5"></div>
+  <div class="abs blk" id="b5b" style="left:990px">
+    <div class="kick">Rebound · 2026</div><h3 class="serif">El Niño threatens the next harvest</h3>
+    <svg class="sd sm h"></svg>
+    <div class="dbx h">
       <div><b class="gold">Supply</b><span>Strong El Niño expected (NOAA)</span></div>
       <div><b>Demand</b><span>Not the driver</span></div>
       <div><b>Price</b><span>$3,241 <i class="ar right"></i> $5,742</span></div>
     </div>
-    <div class="imp">Impact for buyers: <b class="hot">Negative</b></div>
+    <div class="imp h">Impact for buyers: <b class="hot">Negative</b></div>
+    <p class="why h"><b>Why</b>Fear of a drier season: buyers expect less cocoa and pay more today.</p>
   </div>
   <div class="credit">Sources: ICCO, Aug 2026 · IMF, monthly average prices · NOAA, Oct 2026</div>
 </section>
@@ -549,7 +548,7 @@ s1:"Welcome. Our topic is the price of cocoa. In three years it went up more tha
 s2:"Start with something you can hold. One Milka bar, early 2025. [CLICK] The bar goes from 100g to 90g. The price goes from €1.49 to €1.99. Less chocolate for more money. That is 48% more per gram. [CLICK] 13 May 2026: a German court rules that this misled customers. [CLICK] So our question today: why is chocolate smaller and more expensive? || Per 100 g: €1.49 before, €2.21 now. || The court: Bremen Regional Court. The ruling can still be appealed.",
 s3:"The price of cocoa, day by day. End of March 2023: $2,917 per tonne. On 18 December 2024: a record of $12,931. That is 4.4 times higher. [CLICK] In 2025 the price fell 48%. On 27 February 2026 it hit a low of $2,798. From peak to low: minus 78%. [CLICK] By late October 2026 it was back at $5,490, on fears of a bad harvest. El Niño. [CLICK] What caused the boom? In 2022/23, 58% of the world's cocoa grew in two countries: Côte d'Ivoire and Ghana. In the 2023/24 harvest, output fell 25% in Côte d'Ivoire and 31% in Ghana. Their share fell to 49%. Two bad harvests, less supply. That started the boom. Over to Maëa. || Record: $12,931 per tonne. 4.4 times the price of 30 March 2023. || 2025: from $11,675 to $6,065. That is minus 48%. || Four numbers to remember: $12,931 record, minus 48% in 2025, 58% from two countries, plus 48% per gram for Milka. || A supply shock in two countries. A price shock for everyone.",
 s4:"The boom, 2023/24. The event: bad harvests in Côte d'Ivoire and Ghana. On the diagram, supply and demand meet at P0 and Q0. [CLICK] The supply curve shifts left, from S to S1. The price rises from P0 to P1. The quantity falls from Q0 to Q1. Why? Bad weather, disease and old trees. Less cocoa is offered at every price. The data. World production fell 12.9%. Grindings, which measure demand, fell only 4.8%. The price went from $2,540 to $10,710 per tonne. For buyers, the impact is negative. || Curve: supply. Direction: left. Price: higher. Quantity: lower. || Prices are IMF monthly averages. $2,540 is January 2023. $10,710 is January 2025. || Joé's chart shows the daily record, $12,931. A monthly average is lower than the best day. || Production: 5.016 to 4.368 million tonnes. Grindings: 4.818 million tonnes (ICCO, May 2025). || Grindings = cocoa beans processed by factories. It is the usual measure of demand.",
-s5:"Now the crash and the rebound. [CLICK] The crash, 2025. Both curves move. The harvest recovers: supply shifts right, from S to S1. Buyers cut back after record prices: demand shifts left, from D to D1. Both push the price down, from P0 to P1. The quantity is unclear. More supply raises it, less demand lowers it. On the diagram, Q0 equals Q1. The data. Production rose 8.5%. Grindings fell 3.3%. The price fell from $10,710 to $3,241. For buyers, the impact is positive. [CLICK] The rebound, 2026. El Niño threatens the next harvest. Expected supply shifts left. That is the dashed line. Buyers expect less cocoa, so they pay more today. The price is higher and the quantity is lower. The price rose from $3,241 to $5,742. Demand is not the driver. For buyers, the impact is negative. Over to Kira. || Crash: supply right and demand left. Price lower. Quantity unclear. || Rebound: expected supply left. Price higher. Quantity lower. || Prices are IMF monthly averages: January 2025, March 2026 and October 2026. || 2024/25: production 4.733 million tonnes, grindings 4.649 million tonnes (ICCO, August 2026). || El Niño: NOAA said in October 2026 that a strong El Niño was likely. A drier season means a smaller harvest.",
+s5:"Now the crash and the rebound. [CLICK] The crash, 2025. Both curves move. Follow the arrows. The harvest recovers: supply shifts right, from S to S1. Buyers cut back after record prices: demand shifts left, from D to D1. Both push the price down, from P0 to P1. The quantity is unclear. More supply raises it, less demand lowers it. On the diagram, Q0 equals Q1. The data. Production rose 8.5%. Grindings fell 3.3%. The price fell from $10,710 to $3,241. For buyers, the impact is positive. [CLICK] The rebound, 2026. El Niño threatens the next harvest. Expected supply shifts left. That is the dashed line, and the arrow shows the move. Buyers expect less cocoa, so they pay more today. The price is higher and the quantity is lower. The price rose from $3,241 to $5,742. Demand is not the driver. For buyers, the impact is negative. Over to Kira. || Crash: supply right and demand left. Price lower. Quantity unclear. || Rebound: expected supply left. Price higher. Quantity lower. || Prices are IMF monthly averages: January 2025, March 2026 and October 2026. || 2024/25: production 4.733 million tonnes, grindings 4.649 million tonnes (ICCO, August 2026). || El Niño: NOAA said in October 2026 that a strong El Niño was likely. A drier season means a smaller harvest.",
 s6:"Why did the price move so much? Elasticity. In the short run nobody can adjust. Slow response time: new cocoa trees take 3 to 5 years. Limited substitution: cocoa is a core ingredient, nothing replaces it quickly. Affordable indulgence: chocolate is a small treat, so consumers keep buying. The curve is steep. A big price rise, and quantity barely moves. [CLICK] In the long run everyone adjusts. Increased production capacity: farmers plant new trees. Adjusted production: manufacturers reformulate, raise prices and shrink bars. Increased price sensitivity: consumers switch brands and buy less. The curve gets flatter. The same price rise now loses a lot more quantity. || Slow response time (suppliers): new trees take 3 to 5 years. || Limited substitution (manufacturers): cocoa is a core ingredient. || Affordable indulgence (consumers): a small treat. Habits hold. || Increased production capacity (suppliers): plant new trees. Farm better. || Adjusted production (manufacturers): reformulate. Raise prices. Shrink bars. || Increased price sensitivity (consumers): switch brands. Buy less.",
 s7:"What does a chocolate maker do? Profit equals price minus variable cost, times quantity, minus fixed costs. Take one bar, with illustrative numbers. Before the boom: price €2.00, variable cost €1.20, margin €0.80. [CLICK] Cocoa sits in the variable cost. The cost rises to €1.60. The margin falls to €0.40. That is minus 50%. [CLICK] Option A: raise the price to €2.40. The margin is back at €0.80. But quantity falls if demand is elastic. [CLICK] Option B: shrinkflation. Same price, less chocolate. The cost per bar falls back to about €1.30. The margin is about €0.70. This is the Milka story. Over to Naud. || P = price. Cv = variable cost. Q = quantity sold. F = fixed costs. || Before: price €2.00, variable cost €1.20, margin €0.80. || Shock: variable cost €1.60, margin €0.40. The margin halves. || Option A: P goes up. The margin is back. But Q falls if demand is elastic. || Option B: same wrapper, less chocolate. The cost per bar falls back.",
 s8:"Cooperation is fragile when each side gains by breaking ranks. Two players: Côte d'Ivoire and Ghana. Together they grew 58% of the world's cocoa in 2022/23. [CLICK] Each has two strategies. Keep: keep the farmer price and export volume stable. That keeps world prices high. Cut: lower the price and sell more to grab market share. || 58% of world supply is the 2022/23 figure (ICCO). || Cooperation is fragile when each side gains by breaking ranks. || Keep: keep the farmer price and export volume stable. World prices stay high. || Cut: lower the price. Sell more. Grab market share.",
@@ -615,7 +614,7 @@ function SD(svg,lab){
   <path class="ax" d="M${ox},34V${oy}H${W-24}"/>
   <text class="axl" x="${ox-16}" y="62" text-anchor="end">Price</text><text class="axl" x="${W-24}" y="${oy+50}" text-anchor="end">Quantity</text>
   <g clip-path="url(#${id})"><line class="gh gs"/><line class="gh gd"/><line class="cv cd"/><line class="cv cs"/></g>
-  <path class="gd0"/><path class="guide"/><path class="aarr ap"/><path class="aarr aq"/>
+  <path class="gd0"/><path class="guide"/><path class="aarr ap"/><path class="aarr aq"/><path class="aarr as"/><path class="aarr ad"/>
   <circle class="eq0" r="9"/><circle class="halo" r="20"/><circle class="eq" r="13"/>
   <text class="cl ls">S</text><text class="cl ld">D</text>`+(lab?`<text class="cl ls c0">S</text><text class="cl c0">D</text>`+['p0','p1','q0','q1'].map(c=>`<text class="tl ${c}" text-anchor="${c[0]=='p'?'end':'middle'}">${c.toUpperCase()}</text>`).join(''):'');
   const st={s:0,d:0},ln=(el,q1,p1,q2,p2)=>setA(el,{x1:X(q1),y1:Y(p1),x2:X(q2),y2:Y(p2)});
@@ -633,7 +632,11 @@ function SD(svg,lab){
       setA(s0,{x:X(80)+18,y:Y(74)+40});s0.style.opacity=sm?.75:0;setA(d0,{x:X(86)+16,y:Y(21.2)-12});d0.style.opacity=dm?.75:0;
       setA(g('.p0'),{x:ox-34,y:Y(50)+14});setA(g('.p1'),{x:ox-34,y:Y(P)+14});g('.p1').style.opacity=mv?1:0;
       setA(g('.q0'),{x:X(50),y:oy+50});setA(g('.q1'),{x:X(Q),y:oy+50});g('.q1').style.opacity=mv&&!same?1:0;
-      g('.q0').textContent=mv&&same?'Q0 = Q1':'Q0'}
+      g('.q0').textContent=mv&&same?'Q0 = Q1':'Q0';
+      /* shift arrows: from the old curve to the new one, on a part of the curve that stays inside the chart */
+      const ps=s>0?20:84,qS=(ps-10)*1.25,pd=d>0?80:14,qD=2.5+(88-pd)*1.25,gap=x=>3*Math.sign(x);
+      g('.as').setAttribute('d',Math.abs(s)>8?arrowD(X(qS+gap(s)),Y(ps),X(qS+s-gap(s)),Y(ps)):'');
+      g('.ad').setAttribute('d',Math.abs(d)>8?arrowD(X(qD+gap(d)),Y(pd),X(qD+d-gap(d)),Y(pd)):'')}
   }
   render();
   const intro=t=>t.from(svg,{autoAlpha:0,duration:.5},'>-.2');
@@ -748,10 +751,11 @@ s4:{enter(el){const sd=el._sd=SD($('#sd4',el),1),t=head(gsap.timeline(),el);rise
  steps:[el=>{const t=gsap.timeline();t.add(el._sd.to({s:-26},1.6));return show(t,[...$$('.kv>.h',el),$('.imp',el),$('.dbx',el),$('.tk',el)],.3,{stagger:.18})}]},
 
 /* one click per event: its table row, then its own diagram and data */
-s5:{enter(el){el._a=SD($('#b5a svg',el),1);el._b=SD($('#b5b svg',el),1);el._b.g('.cs').classList.add('exp');return rise(head(gsap.timeline(),el),$('.tr.th',el),.3)},
+s5:{enter(el){el._a=SD($('#b5a svg',el),1);el._b=SD($('#b5b svg',el),1);el._b.g('.cs').classList.add('exp');
+  return rise(head(gsap.timeline(),el),[...$$('.blk .kick,.blk h3',el),$('#div5',el)],.3,{stagger:.08})},
  steps:[['a',{d:-24,s:24}],['b',{s:-28}]].map(([k,v],i)=>el=>{
-   const t=gsap.timeline(),rows=$$('.tr:not(.th)',el);
-   show(t,[rows[i],$('#b5'+k,el)],0,{stagger:.25});
+   const t=gsap.timeline();
+   show(t,$$('#b5'+k+' .h',el),0,{stagger:.15});
    Object.keys(v).forEach((x,n)=>t.add(el['_'+k].to({[x]:v[x]},1.2),.6+n*1.2));
    if(i)show(t,$('.tk',el),'>-.4');
    return t})},
