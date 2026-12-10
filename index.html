@@ -49,6 +49,17 @@ h2{font-weight:400}
 #cnt2{position:absolute;right:48px;bottom:26px;font-size:24px;letter-spacing:.14em;color:rgba(244,233,214,.9);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}
 #prog{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#a67a2a,#fff0be);box-shadow:0 0 14px rgba(217,174,85,.8);transition:width .8s cubic-bezier(.6,0,.2,1)}
 #fs{position:absolute;right:36px;top:30px;width:46px;height:46px;border:1.5px solid rgba(244,233,214,.35);border-radius:10px;background:rgba(18,10,6,.4);color:var(--cream);cursor:pointer;pointer-events:auto;opacity:.45;display:grid;place-items:center}
+/* drag bar: hover the bottom edge, then drag to jump between slides */
+#scrub{position:absolute;left:0;right:0;bottom:0;height:34px;padding:0 48px;pointer-events:auto;opacity:0;transition:opacity .2s}
+#scrub:hover,#scrub.drag{opacity:1}
+@media(hover:none){#scrub{opacity:1}}
+#scrub input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:34px;margin:0;background:transparent;cursor:pointer;outline:0}
+#scrub input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:rgba(244,233,214,.35);box-shadow:0 0 0 1.5px rgba(18,10,6,.7)}
+#scrub input::-moz-range-track{height:10px;border-radius:5px;background:rgba(244,233,214,.35);box-shadow:0 0 0 1.5px rgba(18,10,6,.7)}
+#scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border:0;border-radius:50%;background:var(--goldhi);box-shadow:0 0 14px rgba(217,174,85,.9),0 0 0 2px var(--cacao)}
+#scrub input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--goldhi);box-shadow:0 0 14px rgba(217,174,85,.9),0 0 0 2px var(--cacao)}
+#scrubtip{position:absolute;bottom:44px;white-space:nowrap;padding:9px 18px;border-radius:10px;background:rgba(18,10,6,.96);border:1.5px solid rgba(217,174,85,.55);font-size:26px;color:var(--cream);pointer-events:none;visibility:hidden}
+#scrub.drag #scrubtip{visibility:visible}
 #fastb{display:none;position:absolute;right:98px;top:36px;font-weight:600;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--cacao);background:var(--gold);padding:6px 16px;border-radius:99px}
 #fs:hover{opacity:1}#fs svg{width:22px;height:22px}
 
@@ -511,6 +522,7 @@ h2{font-weight:400}
 <canvas id="dust" width="1920" height="1080"></canvas>
 <div id="vig"></div>
 <div id="hud"><div id="tag"><b></b><span></span></div><div id="cnt2"></div><div id="prog"></div>
+  <div id="scrub"><input type="range" min="1" max="13" step="1" value="1" tabindex="-1" aria-label="Go to slide"><div id="scrubtip"></div></div>
   <div id="fastb">Fast mode · F</div>
   <button id="fs" title="Fullscreen (M)" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div id="melt">
@@ -831,7 +843,7 @@ function run(fn){ctx.add(()=>{tl=fn(slides[cur])||null})}
 function hud(){
   const el=slides[cur],p=+el.dataset.part,n=slides.length,h='#'+(cur+1);
   $('#tag b').textContent=who(p);$('#tag span').textContent=`Part ${p} · ${PARTS[p-1]}`;
-  $('#cnt2').textContent=String(cur+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');$('#prog').style.width=((cur+1)/n*100)+'%';
+  $('#cnt2').textContent=String(cur+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');$('#prog').style.width=((cur+1)/n*100)+'%';rng.value=cur+1;
   if(location.hash!==h)history[hrep?'replaceState':'pushState'](null,'',h);hrep=false;pvUpdate();
 }
 const clean=(...e)=>gsap.set(e.filter(Boolean),{clearProps:'transform,clipPath,opacity'});
@@ -895,7 +907,15 @@ function onKey(e){
   else if(k==='r'||k==='R'){running=false;pvUpdate()}
 }
 addEventListener('keydown',onKey);
-stage.addEventListener('click',e=>{if(!e.target.closest('#fs'))next()});
+stage.addEventListener('click',e=>{if(!e.target.closest('#fs,#scrub'))next()});
+/* drag bar: each slide opens in its final state while you drag */
+const scr=$('#scrub'),rng=$('input',scr),tip=$('#scrubtip');rng.max=slides.length;
+rng.addEventListener('input',()=>{
+  const i=rng.value-1,f=i/(slides.length-1);scr.classList.add('drag');
+  tip.textContent=`${i+1} · ${TITLES[i]} · ${who(+slides[i].dataset.part)}`;
+  tip.style.left=`calc(48px + ${f} * (100% - 96px))`;tip.style.transform=`translateX(${-f*100}%)`;
+  if(busy&&trTl)trTl.progress(1);hrep=true;go(i,{finish:true,trans:'none'})});
+addEventListener('pointerup',()=>{scr.classList.remove('drag');rng.blur()});
 $('#fs').addEventListener('click',fullscreen);
 const fit=()=>stage.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));addEventListener('resize',fit);fit();
 
@@ -915,7 +935,7 @@ const PV=`<style>#pv{height:100%;box-sizing:border-box;display:grid;grid-templat
 <div class="side"><div><h1>This presenter · 3:00 budget</h1><div id="pv-pt">3:00</div></div><div><h1>Total</h1><div id="pv-tt">0:00 / 15:00</div></div>
 <div><h1>Clicks on this slide</h1><div id="pv-step"></div></div><div><h1>Next</h1><div id="pv-next"></div></div>
 <div class="btns"><button id="pv-prev">Back</button><button id="pv-nextb">Next</button><button id="pv-reset">Reset timer</button></div>
-<div class="keys">Arrows or Space: next / back · P: presenter view · F: fast mode (final state of each slide) · M: fullscreen · R: reset timer. The timer starts on your first click.</div></div></div>`;
+<div class="keys">Arrows or Space: next / back · P: presenter view · F: fast mode (final state of each slide) · M: fullscreen · R: reset timer · Bottom edge of the slide: drag the bar to jump between slides. The timer starts on your first click.</div></div></div>`;
 function pvToggle(){
   if(pvDoc){if(pvWin){const w=pvWin;pvWin=pvDoc=null;w.close()}else{$('#pvov').remove();pvDoc=null}return}
   let w=null;try{w=window.open('','cocoa_presenter','width=1180,height=720')}catch(e){}
