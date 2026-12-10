@@ -204,7 +204,7 @@ h2{font-weight:400}
 .card{width:560px;top:610px;padding:34px 38px 38px;border-radius:24px;background:rgba(18,10,6,.8);border:1.5px solid rgba(217,174,85,.45);box-shadow:0 30px 70px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
 .card h3{font:500 66px Fraunces;letter-spacing:-.02em;margin:10px 0 16px;line-height:1}
 .card p{font-size:31px;line-height:1.25}
-.card.fc{top:400px;width:548px;height:250px;display:flex;align-items:center}
+.card.fc{top:400px;width:548px;height:390px;display:flex;flex-direction:column;justify-content:center}
 .card.fc .kick{white-space:normal;font-size:24px;letter-spacing:.14em;line-height:1.3}
 .card.fc h3{font-size:64px;line-height:1.02;margin:0}
 
@@ -246,11 +246,14 @@ h2{font-weight:400}
 /* s11 */
 #gdp{left:122px;top:112px;font-size:150px;font-weight:500;white-space:nowrap;text-shadow:0 8px 60px rgba(0,0,0,.95)}
 #gdp .f{display:inline-block}
-.card.mt{top:410px;width:548px;height:340px;padding:34px 38px}
+.card.mt{top:410px;width:548px;height:400px;padding:34px 38px}
 .card.mt h3{font-size:136px;margin:0 0 14px;white-space:nowrap}
 .card.mt h3 small{font-size:.42em;letter-spacing:0}
 .card.mt p{font-size:34px;line-height:1.22}
 .card.mt p b{font-weight:600;color:var(--goldhi)}
+.card.mt p.d,.card.fc p{font-size:27px;line-height:1.3;margin-top:16px;color:rgba(244,233,214,.78)}
+.ch{left:134px;font-size:34px;white-space:nowrap;text-shadow:0 2px 16px #000}
+.ch b{font-weight:600}
 #so11{top:296px;font-size:50px}
 
 /* s12 */
@@ -259,7 +262,8 @@ h2{font-weight:400}
 .pn .pov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,6,.74) 0%,rgba(18,10,6,.84) 40%,rgba(18,10,6,.97) 72%)}
 .pn .pnum{position:absolute;left:36px;top:26px;font-size:190px;font-weight:500;line-height:1;padding-right:.12em}
 .pn h3{position:absolute;left:38px;right:30px;top:250px;font:500 60px Fraunces;line-height:1;letter-spacing:-.02em}
-.pn p{position:absolute;left:38px;right:34px;top:450px;font-size:34px;line-height:1.25}
+.pn p{position:absolute;left:38px;right:34px;top:404px;font-size:34px;line-height:1.25}
+.pn p small{display:block;margin-top:12px;font-size:27px;line-height:1.3;color:var(--goldhi)}
 
 /* s13 */
 #qs13{left:134px;top:640px;font-size:110px;text-shadow:0 2px 24px #000}
@@ -461,9 +465,11 @@ h2{font-weight:400}
   <div class="shade" style="background:linear-gradient(90deg,rgba(18,10,6,.95) 0%,rgba(18,10,6,.88) 55%,rgba(18,10,6,.62) 100%)"></div>
   <div class="abs kick" style="left:134px;top:72px">The big picture · macro</div>
   <div class="abs serif" id="gdp"><span class="f">GDP</span> <span class="f">=</span> <span class="f">C</span> <span class="f">+</span> <span class="f">I</span> <span class="f">+</span> <span class="f">G</span> <span class="f">+</span> <span class="f" id="nx">NX</span></div>
-  <div class="abs card mt h" style="left:110px"><h3 class="gold" data-f="xsh"></h3><p>of Côte d'Ivoire's exports were cocoa in 2025</p></div>
-  <div class="abs card mt h" style="left:686px"><h3 class="hot" data-f="farm"></h3><p>cut in the guaranteed farmer price</p></div>
-  <div class="abs card mt h" style="left:1262px"><h3 class="gold"><span data-f="gov"></span><small> million</small></h3><p>spent by Côte d'Ivoire to buy unsold cocoa</p></div>
+  <div class="abs card mt h" style="left:110px"><h3 class="gold" data-f="xsh"></h3><p>of Côte d'Ivoire's exports were cocoa in 2025</p><p class="d">NX = exports − imports.</p></div>
+  <div class="abs card mt h" style="left:686px"><h3 class="hot" data-f="farm"></h3><p>cut in the guaranteed farmer price</p><p class="d">From <span data-f="f0"></span> to <span data-f="f1"></span> per kg, March 2026.</p></div>
+  <div class="abs card mt h" style="left:1262px"><h3 class="gold"><span data-f="gov"></span><small> million</small></h3><p>spent by Côte d'Ivoire to buy unsold cocoa</p><p class="d">100,000 tonnes. About <span data-f="gdp"></span> of GDP.</p></div>
+  <div class="abs ch h" style="top:850px"><b class="hot">Prices fall</b> → less export revenue → lower NX → pressure on GDP and farmers' incomes</div>
+  <div class="abs ch h" style="top:912px"><b class="gold">Government buys unsold cocoa</b> → farmers keep an income → consumption (C) holds up</div>
   <div class="abs serif it tk h" id="so11">Lower prices cut NX. <span class="gold">Fiscal support helps protect GDP.</span></div>
   <div class="credit">Sources: IMF, 2026 · Reuters, 2026</div>
 </section>
@@ -474,19 +480,20 @@ h2{font-weight:400}
   <div class="scene" id="fut12">
     <div class="abs kick" style="left:134px;top:68px">The future of chocolate</div>
     <h2 class="abs serif" style="left:126px;top:108px;font-size:104px;white-space:nowrap">Chocolate <span class="it gold">with less cocoa?</span></h2>
-    <div class="abs card fc" style="left:110px"><h3>Lab-grown cocoa butter</h3></div>
-    <div class="abs card fc" style="left:686px"><h3>Cell-cultured cocoa powder</h3></div>
-    <div class="abs card fc" style="left:1262px"><h3>Less cocoa in the bar</h3></div>
+    <div class="abs card fc" style="left:110px"><h3>Lab-grown cocoa butter</h3><p>Mondelēz, the owner of Milka, invested in Celleste Bio in 2024.</p></div>
+    <div class="abs card fc" style="left:686px"><h3>Cell-cultured cocoa powder</h3><p>Puratos and California Cultured grow cocoa from cells.</p></div>
+    <div class="abs card fc" style="left:1262px"><h3>Less cocoa in the bar</h3><p>Consumers complained about the taste. Hershey returns to its original recipes from 2027.</p></div>
     <div class="abs serif it tk h" style="top:240px;white-space:normal;width:1640px">Less demand for cocoa beans means <span class="hot">lower exports (NX)</span> for Côte d'Ivoire and Ghana.</div>
-    <div class="credit">Sources: FoodNavigator, 2024 · Puratos, 2026</div>
+    <div class="abs ch h" style="top:850px"><b class="hot">Long term:</b> a risk for export revenue, farmers' incomes and GDP.</div>
+    <div class="credit">Sources: FoodNavigator, 2024 · Puratos, 2026 · Reuters, 2026</div>
   </div>
   <div class="scene h" id="les12">
     <div class="abs kick" style="left:134px;top:68px">Conclusion</div>
     <h2 class="abs serif" style="left:126px;top:108px;font-size:104px;white-space:nowrap">Three lessons <span class="it gold">from the crisis</span></h2>
     <div class="abs serif it tk h" style="top:240px">Spread the risk. Work together.</div>
-    <div class="abs pn" style="left:110px"><div class="pbg" style="background-image:url(assets/img/farm.jpg);background-position:30% center"></div><div class="pov"></div><div class="pnum serif it gold">1</div><h3>Do not depend on one export</h3><p>Countries: spread export earnings.</p></div>
-    <div class="abs pn" style="left:686px"><div class="pbg" style="background-image:url(assets/img/port.jpg);background-position:85% center"></div><div class="pov"></div><div class="pnum serif it gold">2</div><h3>Diversify and hedge</h3><p>Companies: more suppliers, futures contracts.</p></div>
-    <div class="abs pn" style="left:1262px"><div class="pbg" style="background-image:url(assets/img/bar.jpg);background-position:82% center"></div><div class="pov"></div><div class="pnum serif it gold">3</div><h3>Cooperate and process locally</h3><p>Cocoa countries: capture more value.</p></div>
+    <div class="abs pn" style="left:110px"><div class="pbg" style="background-image:url(assets/img/farm.jpg);background-position:30% center"></div><div class="pov"></div><div class="pnum serif it gold">1</div><h3>Do not depend on one export</h3><p>Countries: spread export earnings.<small>Cocoa was <span data-f="xsh"></span> of Côte d'Ivoire's exports in 2025.</small></p></div>
+    <div class="abs pn" style="left:686px"><div class="pbg" style="background-image:url(assets/img/port.jpg);background-position:85% center"></div><div class="pov"></div><div class="pnum serif it gold">2</div><h3>Diversify and hedge</h3><p>Companies: more suppliers, futures contracts.<small>Buy beyond West Africa. Lock in prices.</small></p></div>
+    <div class="abs pn" style="left:1262px"><div class="pbg" style="background-image:url(assets/img/bar.jpg);background-position:82% center"></div><div class="pov"></div><div class="pnum serif it gold">3</div><h3>Cooperate and process locally</h3><p>Cocoa countries: capture more value.<small>June 2026: Ghana and Côte d'Ivoire agreed to align farmer prices.</small></p></div>
     <div class="credit">Sources: IMF, 2026 · Reuters, 2026</div>
   </div>
 </section>
@@ -813,15 +820,15 @@ s11:{enter(el){return rise(gsap.timeline(),[$('.kick',el),$('#gdp',el)],.1)},
  steps:[
   el=>{const t=gsap.timeline(),f=$$('#gdp .f',el);
    t.to(f.slice(0,8),{opacity:.4,duration:.4},0).to($('#nx',el),{color:'#f8e3a6',duration:.4},0);
-   return show(t,$$('.mt',el).slice(0,2),.1,{stagger:.25})},
+   return show(t,[...$$('.mt',el).slice(0,2),$$('.ch',el)[0]],.1,{stagger:.25})},
   el=>{const t=gsap.timeline(),f=$$('#gdp .f',el);
    t.to([f[2],f[6]],{opacity:1,color:'#f8e3a6',duration:.4},0);
-   return show(t,[$$('.mt',el)[2],$('#so11',el)],.1,{stagger:.3})}
+   return show(t,[$$('.mt',el)[2],$$('.ch',el)[1],$('#so11',el)],.1,{stagger:.3})}
  ]},
 
 s12:{enter(el){return show(head(gsap.timeline(),el),$$('.fc',el),.3,{stagger:.12})},
  steps:[
-  el=>show(gsap.timeline(),$('#fut12 .tk',el),0),
+  el=>show(gsap.timeline(),[$('#fut12 .tk',el),$('#fut12 .ch',el)],0,{stagger:.3}),
   el=>{const t=gsap.timeline(),B=$('#les12',el);
    t.to($('#fut12',el),{autoAlpha:0,duration:.3},0).set(B,{autoAlpha:1},.3);
    head(t,B,.3);return show(t,[...$$('.pn',B),$('.tk',B)],.4,{stagger:.15})}
